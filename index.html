@@ -85,7 +85,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .pl:focus-within{box-shadow:inset 0 0 0 2px var(--citron)}
 .pl input{flex:1;background:transparent;border:0;color:var(--craie);font:700 16px/1.2 var(--font-texte);padding:14px 2px;outline:none;box-shadow:none}
 .pl input::placeholder{color:var(--craie-muted);font-weight:500}
-.ord{width:20px;text-align:center;font:600 20px/1 var(--font-score);color:var(--craie-muted);flex:none}
 .pl .ib{width:36px;height:36px;background:transparent;color:var(--craie-muted)}
 .pl .ib svg{width:18px;height:18px}
 .pl .ib:not(:disabled):active{background:var(--ardoise-3);color:var(--craie)}
@@ -225,7 +224,7 @@ td.cur .mk{stroke:var(--corail)}
 .story .stats{margin-top:40px}
 .st{margin:0;font:700 26px/1.15 var(--font-display);letter-spacing:-.01em}
 .rank{list-style:none;margin:var(--space-5) 0 0;padding:0;display:grid;gap:var(--space-2)}
-.rank li{display:grid;grid-template-columns:20px 30px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px var(--space-4);border-radius:var(--radius-md);background:var(--ardoise-2)}
+.rank li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px var(--space-4);border-radius:var(--radius-md);background:var(--ardoise-2)}
 .rk{font:600 26px/1 var(--font-score);text-align:center}
 .rn{font:700 17px/1.2 var(--font-texte);color:var(--craie);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rn small{display:block;font:500 13px/18px var(--font-texte);color:var(--craie-muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
@@ -388,8 +387,7 @@ const COLORS=['#C6FF3D','#FF4FB0','#3DE8FF','#FFE53D','#FF8A3D','#B49CFF','#4DFF
 /* Affichage seulement : chaque joueur garde sa couleur en données, l'avatar prend un accent de la charte */
 const AVC=['--lavande','--corail','--abricot','--lagon'];
 const avc=p=>`var(${AVC[Math.max(0,COLORS.indexOf(p.color))%AVC.length]})`;
-const ini=(n,i)=>{const c=[...String(n||'').trim()][0];return c?c.toLocaleUpperCase('fr'):String(i+1)};
-const av=(p,i)=>`<span class="av" style="--av:${avc(p)}" aria-hidden="true">${esc(ini(p.name,i))}</span>`;
+const av=(p,i)=>`<span class="av" style="--av:${avc(p)}" aria-hidden="true">${i+1}</span>`;
 const MODES={
   x01:{name:'Décompte',short:'301 · 501 · 701'},
   cricket:{name:'Cricket',short:'15 à 20 et Bull'},
@@ -457,7 +455,7 @@ function renderSetup(){
   else if(st.mode==='max')o=row('Nombre de volées',seg('rounds',[[5,'5'],[7,'7'],[10,'10'],[15,'15']],st.rounds))+note(`Chacun joue ${st.rounds} volées de 3 fléchettes, l'appli additionne tout. Le plus gros total l'emporte.`);
   else o=note(`Touche 3 fois chaque numéro de 15 à 20 et le Bull pour le fermer. Un numéro fermé rapporte des points tant qu'un adversaire ne l'a pas fermé. Gagne celui qui ferme tout avec le plus de points.`);
   $('#opts').innerHTML=o;
-  $('#plist').innerHTML=st.players.map((p,i)=>`<li class="pl">${av(p,i)}<input id="pn-${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Joueur ${i+1}" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nom du joueur ${i+1}"><span class="ord" aria-hidden="true">${i+1}</span><button class="ib" data-act="up" data-v="${p.id}" ${i?'':'disabled'} aria-label="Monter ${esc(p.name||'Joueur '+(i+1))}">${UP}</button><button class="ib" data-act="del" data-v="${p.id}" ${nb>1?'':'disabled'} aria-label="Retirer ${esc(p.name||'Joueur '+(i+1))}">${X}</button></li>`).join('');
+  $('#plist').innerHTML=st.players.map((p,i)=>`<li class="pl">${av(p,i)}<input id="pn-${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Joueur ${i+1}" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nom du joueur ${i+1}"><button class="ib" data-act="up" data-v="${p.id}" ${i?'':'disabled'} aria-label="Monter ${esc(p.name||'Joueur '+(i+1))}">${UP}</button><button class="ib" data-act="del" data-v="${p.id}" ${nb>1?'':'disabled'} aria-label="Retirer ${esc(p.name||'Joueur '+(i+1))}">${X}</button></li>`).join('');
   $('#addP').disabled=nb>=8;$('#mixP').disabled=nb<2;
   $('#pcount').textContent=nb+' sur 8';
   $('#sum').textContent=(st.mode==='x01'?st.start+(st.dbl?' · double':''):st.mode==='max'?st.rounds+' volées':'Cricket')+' · '+plural(nb,'joueur');
@@ -597,7 +595,7 @@ function recap(g){
   cards.push(`<article class="story" style="--accent:var(--corail)"><div class="sin"><h3 class="st">Classement</h3><ol class="rank">${rank.map(({p,s},i)=>{
     const v=g.mode==='x01'?(wk(p.id)?'<small>fini</small>0':`<small>reste</small>${p.score}`):`${p.score}<small style="margin:0 0 0 4px">pts</small>`;
     const sub=cr?`${closed(p)}/7 fermés · ${fr(s.mpr,2)} touches/volée`:`${plural(s.n,'volée')} · moy. ${fr(s.avg)}`;
-    return `<li><span class="rk">${i+1}</span>${av(p,g.players.indexOf(p))}<span class="rn">${esc(p.name)}<small>${sub}</small></span><span class="rv">${v}</span></li>`}).join('')}</ol></div></article>`);
+    return `<li><span class="rk">${i+1}</span><span class="rn">${esc(p.name)}<small>${sub}</small></span><span class="rv">${v}</span></li>`}).join('')}</ol></div></article>`);
   const mx=Math.max(...ps.map(x=>x.s.avg),0.01);
   const tot=g.mode==='cricket'?[[ps.reduce((a,x)=>a+closed(x.p),0),'numéros fermés'],[ps.reduce((a,x)=>a+x.s.marks,0),'touches au total'],[ps.reduce((a,x)=>a+x.p.score,0),'points marqués']]
     :[[ps.reduce((a,x)=>a+x.s.n180,0),'volées à 180'],[ps.reduce((a,x)=>a+x.s.tri,0),'triples touchés'],g.mode==='x01'?[ps.reduce((a,x)=>a+x.s.bust,0),'busts']:[ps.reduce((a,x)=>a+x.s.sum,0),'points au total']];
@@ -693,7 +691,7 @@ document.addEventListener('click',e=>{
   if(!b){const st=e.target.closest('.story');if(st){const r=st.getBoundingClientRect();goStory(storyIdx+(e.clientX-r.left<r.width*.3?-1:1))}return}
   if(b.disabled)return;const f=ACT[b.dataset.act];if(f){f(b.dataset.v,b);if(S.screen==='setup'||S.screen==='game')save()}
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.id){const p=S.setup.players.find(q=>q.id===t.dataset.id);if(p){p.name=t.value;save();const a=t.previousElementSibling;if(a&&a.classList.contains('av'))a.textContent=ini(p.name,S.setup.players.indexOf(p))}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.id){const p=S.setup.players.find(q=>q.id===t.dataset.id);if(p){p.name=t.value;save()}}});
 document.addEventListener('keydown',e=>{
   if(!$('#sheet').hidden){if(e.key==='Escape')closeSheet();return}
   if(!$('#hist').hidden){if(e.key==='Escape')closeHist();return}
