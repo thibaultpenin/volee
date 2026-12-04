@@ -19,8 +19,7 @@
 --glow-abricot:0 0 40px rgba(255,196,94,.45);--glow-citron:0 0 40px rgba(212,242,106,.40);--ombre-carte:0 24px 48px rgba(0,0,0,.55);--focus-ring:0 0 0 2px var(--ardoise),0 0 0 4px var(--citron);
 --font-display:"Unbounded","Arial Black",system-ui,sans-serif;--font-texte:"Figtree",system-ui,-apple-system,sans-serif;--font-score:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
 --accent:var(--citron);
---g:max(var(--space-5),env(safe-area-inset-left,0px));--gr:max(var(--space-5),env(safe-area-inset-right,0px));
---bg:var(--ardoise);--s1:var(--ardoise-2);--s2:var(--ardoise-3);--line:var(--trait);--ink:var(--craie);--mute:var(--craie-muted);--on:var(--sur-accent);--bad:var(--bust)}
+--g:max(var(--space-5),env(safe-area-inset-left,0px));--gr:max(var(--space-5),env(safe-area-inset-right,0px));}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -316,7 +315,8 @@ td.cur .mk{stroke:var(--corail)}
 .hero{padding:var(--space-2) 0}
 }
 @media (prefers-reduced-motion:reduce){
-.hero.enter .hin,.stamp,.sheet{animation-duration:.01s}
+.hero.enter .hin,.stamp,.sheet,.hist{animation-duration:.01s}
+.btn,.tc,.sp,.mode,.vt,.num{transition:none}
 }
 </style>
 
@@ -399,7 +399,6 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const fr=(n,d=1)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d});
 const plural=(n,w)=>n+' '+w+(n>1?'s':'');
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-const DEL='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M17 9.5l-5 5M12 9.5l5 5"/></svg>';
 const UP='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
 const X='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
@@ -504,7 +503,7 @@ function padC(g){
 }
 function renderGame(anim){
   const g=S.game,p=g.players[g.cur];
-  $('#game').dataset.mode=g.mode;$('#game').style.setProperty('--c',p.color);
+  $('#game').dataset.mode=g.mode;
   $('#gTitle').textContent=(g.mode==='x01'?g.start:g.mode==='max'?'Score max':'Cricket')+' · '+(g.mode==='max'?`${Math.min(g.round,g.rounds)}/${g.rounds}`:'Volée '+g.round);
   $('#gTitle').title=modeLabel(g);
   $('#undo').disabled=!S.hist.length;
