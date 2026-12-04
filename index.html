@@ -239,46 +239,47 @@ td.cur .mk{stroke:var(--corail)}
 .eact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:var(--space-4);padding-bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px))}
 .eact svg{width:20px;height:20px}
 
-/* Feuille et toasts */
+/* Historique (liste : accent corail), feuille de confirmation, toast */
 .hist-bg{position:fixed;inset:0;z-index:48;background:rgba(0,0,0,.62);display:flex;justify-content:flex-end}
-.hist{width:min(520px,100%);height:100%;background:var(--bg);display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));animation:slide .24s cubic-bezier(.2,.9,.3,1)}
+.hist{--accent:var(--corail);width:min(520px,100%);height:100%;background:var(--ardoise);display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-left:max(var(--space-5),env(safe-area-inset-left,0px));padding-right:max(var(--space-5),env(safe-area-inset-right,0px));animation:slide .24s cubic-bezier(.2,.9,.3,1)}
 @keyframes slide{from{transform:translateX(48px);opacity:0}}
-.hhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:10px}
-.hhead h3{font:900 32px/1 var(--font-texte);font-stretch:115%;letter-spacing:-.035em;margin:0}
-.htabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}
+.hhead{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding-top:calc(env(safe-area-inset-top,0px) + var(--space-4));padding-bottom:var(--space-4)}
+.hhead h3{margin:0;font:700 26px/1.15 var(--font-display);letter-spacing:-.01em}
+.htabs{display:flex;gap:var(--space-2);overflow-x:auto;scrollbar-width:none;padding:2px 2px var(--space-4)}
 .htabs::-webkit-scrollbar{display:none}
-.ht{flex:0 0 auto;border:1.5px solid var(--c);background:none;border-radius:999px;font:800 15px var(--font-texte);padding:0 16px;min-height:40px;white-space:nowrap}
-.ht[aria-pressed=true]{background:var(--c);color:var(--on)}
-.hbody{overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-.hcard{position:relative;overflow:hidden;background:var(--c);color:var(--on);border-radius:24px;padding:16px 18px 14px}
-.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.hrow b{font:900 26px/1.05 var(--font-texte);font-stretch:115%;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hrow span{text-align:right;font:700 13px/1.1 var(--font-texte);white-space:nowrap}
-.hrow span strong{display:block;font:900 56px/.85 var(--font-texte);font-stretch:62%;letter-spacing:-.03em}
-.hfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;border-top:2px solid var(--on);padding-top:10px}
-.hfacts b{display:block;font:900 26px/1 var(--font-texte);font-stretch:66%}
-.hfacts span{font:700 12px/1.2 var(--font-texte)}
-.hlist{list-style:none;margin:8px 0 0;padding:0}
-.hr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.hn{text-align:center;font:900 28px/1 var(--font-texte);font-stretch:66%;color:var(--mute)}
-.hn small{display:block;font:700 11px var(--font-texte);font-stretch:100%;margin-bottom:3px}
-.hr.now .hn{color:var(--c)}
+.ht{flex:0 0 auto;border:0;background:var(--ardoise-2);color:var(--craie);border-radius:var(--radius-pill);font:700 15px/1 var(--font-texte);padding:0 var(--space-4);min-height:40px;white-space:nowrap}
+.ht[aria-pressed=true]{background:var(--accent);color:var(--sur-accent)}
+.hbody{overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(var(--space-5) + env(safe-area-inset-bottom,0px))}
+.hcard{background:var(--ardoise-2);border-radius:var(--radius-md);padding:var(--space-4)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+.hwho{display:flex;align-items:center;gap:10px;min-width:0}
+.hwho b{font:700 17px/1.2 var(--font-texte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow>span:last-child{text-align:right;font:500 13px/1.2 var(--font-texte);color:var(--craie-muted);white-space:nowrap}
+.hrow span strong{display:block;font:600 40px/1 var(--font-score);color:var(--accent)}
+.hfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3);margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--trait);color:var(--accent)}
+.hfacts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
+.hfacts b{font:800 22px/1.1 var(--font-texte)}
+.hfacts span{font:500 12px/1.25 var(--font-texte)}
+.hlist{list-style:none;margin:var(--space-2) 0 0;padding:0;display:grid;gap:var(--space-2)}
+.hr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:var(--space-3);align-items:center;padding:12px var(--space-4) 12px 10px;border-radius:var(--radius-md);background:var(--ardoise-2)}
+.hn{text-align:center;font:600 26px/1 var(--font-score);color:var(--craie)}
+.hn small{display:block;font:700 9px/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase;color:var(--craie-muted);margin-bottom:4px}
+.hr.now{box-shadow:inset 0 0 0 2px var(--accent)}
 .hds{display:flex;gap:4px;flex-wrap:wrap}
-.hd{background:var(--s2);border-radius:8px;padding:4px 9px;font:800 15px/1.1 var(--font-texte);white-space:nowrap}
-.hd.x{color:var(--c)}
-.hd.miss{color:var(--mute);font-weight:600}
-.hm small{display:block;color:var(--mute);font:600 13px/1.3 var(--font-texte);margin-top:5px}
-.hv{font:900 32px/1 var(--font-texte);font-stretch:66%;white-space:nowrap;text-align:right}
-.hr.bust .hv{color:var(--bad);font-size:24px;font-stretch:90%}
-.hempty{color:var(--mute);margin:18px 0}
+.hd{background:var(--ardoise-3);border-radius:var(--radius-sm);padding:4px 8px;font:600 19px/1 var(--font-score);color:var(--craie);white-space:nowrap}
+.hd.x{color:var(--lavande)}
+.hd.miss{color:var(--craie-muted);font:600 14px/1.35 var(--font-texte)}
+.hm small{display:block;color:var(--craie-muted);font:500 13px/18px var(--font-texte);margin-top:6px}
+.hv{font:600 30px/1 var(--font-score);color:var(--accent);white-space:nowrap;text-align:right}
+.hr.bust .hv{color:var(--bust);font-size:24px}
+.hempty{color:var(--craie-muted);margin:var(--space-5) 0}
 .sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:520px;background:var(--s1);border-radius:28px 28px 0 0;padding:26px max(5vw,20px) calc(20px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+.sheet{width:100%;max-width:520px;background:var(--ardoise-2);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:28px var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
-.sheet h3{font:900 27px/1.08 var(--font-texte);font-stretch:112%;letter-spacing:-.025em;margin:0 0 8px}
-.sheet p{margin:0 0 18px;color:var(--mute)}
-.sbtn{display:block;width:100%;min-height:56px;border-radius:999px;border:1.5px solid var(--line);background:none;font:800 17px var(--font-texte);margin-top:8px}
-.sbtn.primary{background:var(--ink);border-color:var(--ink);color:var(--on)}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);z-index:45;background:var(--ink);color:var(--on);font:800 15px var(--font-texte);padding:11px 18px;border-radius:999px;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.sheet h3{margin:0 0 var(--space-2);font:700 26px/1.15 var(--font-display);letter-spacing:-.01em}
+.sheet p{margin:0 0 var(--space-5);color:var(--craie-muted)}
+#shA{display:grid;gap:var(--space-2)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 72px);transform:translateX(-50%);z-index:45;background:var(--craie);color:var(--sur-accent);font:700 15px/20px var(--font-texte);padding:12px 20px;border-radius:var(--radius-pill);width:max-content;max-width:calc(100% - 48px);text-align:center;box-shadow:var(--ombre-carte)}
 .stamp{position:fixed;left:50%;top:42%;z-index:44;pointer-events:none;transform:translate(-50%,-50%);background:var(--ardoise-2);border-radius:var(--radius-lg);box-shadow:var(--ombre-carte);padding:22px 36px 24px;text-align:center;color:var(--c);font:800 88px/.95 var(--font-display);letter-spacing:-.03em;white-space:nowrap;animation:pop 1.15s cubic-bezier(.2,1.2,.4,1) forwards}
 .stamp small{display:block;font:600 16px/1.3 var(--font-texte);color:var(--craie);letter-spacing:0;margin-top:12px}
 .stamp.s180{--c:var(--abricot);text-shadow:var(--glow-abricot)}
@@ -373,7 +374,7 @@ td.cur .mk{stroke:var(--corail)}
 </section>
 </main>
 
-<div class="hist-bg" id="hist" hidden><aside class="hist" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="hhead"><h3 id="hT">Historique</h3><button class="ib" data-act="hclose" aria-label="Fermer l'historique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="htabs" id="hTabs" role="group" aria-label="Joueur"></div><div class="hbody" id="hBody"></div></aside></div>
+<div class="hist-bg" id="hist" hidden><aside class="hist" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="hhead"><h3 id="hT">Historique</h3><button class="ib" data-act="hclose" aria-label="Fermer l'historique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="htabs" id="hTabs" role="group" aria-label="Joueur"></div><div class="hbody" id="hBody"></div></aside></div>
 <div class="sheet-bg" id="sheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><h3 id="shT"></h3><p id="shP"></p><div id="shA"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -449,7 +450,7 @@ function renderSetup(){
   $('#modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode" data-act="mode" data-v="${k}" aria-pressed="${st.mode===k}"><b>${m.name}</b><small>${m.short}</small></button>`).join('');
   const row=(l,c)=>`<div class="rg"><span>${l}</span>${c}</div>`,note=t=>`<p class="rg note legende">${t}</p>`;
   let o='';
-  if(st.mode==='x01')o=row('Départ',seg('start',[[301,'301'],[501,'501'],[701,'701']],st.start))+row('Finir sur un double',`<button class="sw" role="switch" aria-checked="${!!st.dbl}" aria-label="Finir sur un double" data-act="opt" data-k="dbl" data-v="${st.dbl?0:1}"><i></i></button>`)+note(`Entre chaque fléchette, l'appli additionne la volée et décompte. ${st.dbl?'Pour finir, la dernière fléchette doit tomber pile à zéro dans un double ou le Bull, sinon la volée est annulée (bust).':'Il faut tomber pile à zéro : si la volée fait passer sous zéro, elle est annulée (bust).'}`);
+  if(st.mode==='x01')o=row('Départ',seg('start',[[301,'301'],[501,'501'],[701,'701']],st.start))+row('Finir sur un double',`<button class="sw" role="switch" aria-checked="${!!st.dbl}" aria-label="Finir sur un double" data-act="opt" data-k="dbl" data-v="${st.dbl?0:1}"><i></i></button>`)+note(`Entre chaque fléchette, l'appli additionne la volée et décompte. ${st.dbl?'Pour finir, la dernière fléchette doit tomber pile à zéro dans un double ou le Bull, sinon la volée est annulée (bust).':'Il faut tomber pile à zéro\u00a0: si la volée fait passer sous zéro, elle est annulée (bust).'}`);
   else if(st.mode==='max')o=row('Nombre de volées',seg('rounds',[[5,'5'],[7,'7'],[10,'10'],[15,'15']],st.rounds))+note(`Chacun joue ${st.rounds} volées de 3 fléchettes, l'appli additionne tout. Le plus gros total l'emporte.`);
   else o=note(`Touche 3 fois chaque numéro de 15 à 20 et le Bull pour le fermer. Un numéro fermé rapporte des points tant qu'un adversaire ne l'a pas fermé. Gagne celui qui ferme tout avec le plus de points.`);
   $('#opts').innerHTML=o;
@@ -471,7 +472,7 @@ function heroX(g,p){
     else if(f)sub=`<span class="pastille pastille--citron">Checkout</span><span class="co">${f.join(' · ')}</span>`;
     else if(left&&v<=(g.dbl?170:180))sub=`<span>Pas de checkout en ${plural(left,'fléchette')}</span>`;
     else if(n)sub=`<span>Cette volée</span><span class="pastille pastille--craie">−${s}</span>`;
-    else sub=t?`<span>Dernière volée</span><span class="pastille ${t.bust?'pastille--bust':'pastille--craie'}">${t.bust?'Bust':t.pts}</span>`:`<span>Objectif : pile zéro${g.dbl?', fin sur un double':''}</span>`;
+    else sub=t?`<span>Dernière volée</span><span class="pastille ${t.bust?'pastille--bust':'pastille--craie'}">${t.bust?'Bust':t.pts}</span>`:`<span>Objectif\u00a0: pile zéro${g.dbl?', fin sur un double':''}</span>`;
   }else sub=`<span>Volée ${p.turns.length+1} sur ${g.rounds}</span>${n?`<span class="pastille pastille--craie">+${s}</span>`:''}`;
   const lab=g.bust?'Bust, score inchangé':`${esc(p.name)}, ${x?'il te reste':'ton total'}`;
   return `<article class="hero${g.bust?' bust':''}" id="hero"><div class="hin"><p class="hlab">${lab}</p><div class="big" style="--n:${String(v).length}" aria-live="polite" aria-label="${x?'Reste':'Total'} ${v}">${v}</div><div class="sub">${sub}</div></div></article>`;
@@ -583,11 +584,11 @@ function recap(g){
   const facts=g.mode==='x01'?[['Volées jouées',ws.n],['Checkout gagnant',co],['Meilleure volée',ws.best],['Fléchettes lancées',ws.darts]]
     :g.mode==='max'?[['Total',w.score],['Meilleure volée',ws.best],['Fléchettes lancées',ws.darts],['Triples touchés',ws.tri]]
     :[['Points',w.score],['Volées jouées',ws.n],['Record de touches',ws.best],['Numéros fermés',closed(w)+'/7']];
-  cards.push(`<article class="story" style="--accent:var(--abricot)"><div class="sin"><div class="heros"><p class="acc">${tie?'Égalité parfaite':'Bien joué, '+esc(name)+' !'}</p><p class="chif glow" style="--n:${big.length}">${big}</p><p class="unit">${unit}</p><p class="phr">${esc(name)} ${line}</p></div>${tie?'':`<div class="stats">${facts.map(stat).join('')}</div>`}</div></article>`);
+  cards.push(`<article class="story" style="--accent:var(--abricot)"><div class="sin"><div class="heros"><p class="acc">${tie?'Égalité parfaite':'Bien joué, '+esc(name)+'\u202f!'}</p><p class="chif glow" style="--n:${big.length}">${big}</p><p class="unit">${unit}</p><p class="phr">${esc(name)} ${line}</p></div>${tie?'':`<div class="stats">${facts.map(stat).join('')}</div>`}</div></article>`);
   let best=null;
   for(const p of g.players)p.turns.forEach((t,i)=>{const v=g.mode==='cricket'?t.marks:(t.bust?0:t.pts);if(v>0&&(!best||v>best.v))best={v,p,i}});
   if(best){
-    const t=best.p.turns[best.i],ds=t.darts&&t.darts.length?' : '+t.darts.map(dl).join(', '):'';
+    const t=best.p.turns[best.i],ds=t.darts&&t.darts.length?'\u00a0: '+t.darts.map(dl).join(', '):'';
     cards.push(`<article class="story" style="--accent:var(--abricot)"><div class="sin"><div class="heros"><p class="acc">La plus grosse volée</p><p class="chif glow" style="--n:${String(best.v).length}">${best.v}</p><p class="unit">${cr?'touches':'points'}</p><p class="phr">Signée ${esc(best.p.name)} à la volée ${best.i+1}${ds}.</p></div></div></article>`);
   }
   cards.push(`<article class="story" style="--accent:var(--corail)"><div class="sin"><h3 class="st">Classement</h3><ol class="rank">${rank.map(({p,s},i)=>{
@@ -620,11 +621,10 @@ $('#hist').addEventListener('click',e=>{if(e.target.id==='hist')closeHist()});
 const chip=d=>`<span class="hd${d.n===0?' miss':d.m>1?' x':''}">${dl(d)}</span>`;
 function renderHist(){
   const g=S.game,p=g.players.find(q=>q.id===histId)||g.players[0],st=stats(p,g),x=g.mode==='x01',c=g.mode==='cricket';
-  $('#hist .hist').style.setProperty('--c',p.color);
-  $('#hTabs').innerHTML=g.players.map(q=>`<button class="ht" data-act="hist" data-v="${q.id}" aria-pressed="${q.id===p.id}" style="--c:${q.color}">${esc(q.name)}</button>`).join('');
+  $('#hTabs').innerHTML=g.players.map(q=>`<button class="ht" data-act="hist" data-v="${q.id}" aria-pressed="${q.id===p.id}">${esc(q.name)}</button>`).join('');
   const facts=c?[[fr(st.mpr,2),'touches par volée'],[closed(p)+'/7','numéros fermés'],[st.best,'record de touches'],[st.n,'volées']]
     :[[fr(st.avg),'moyenne'],[st.best,'meilleure volée'],[st.darts,'fléchettes'],x?[st.bust,'busts']:[st.n+'/'+g.rounds,'volées']];
-  const head=`<div class="hcard"><div class="hrow"><b>${esc(p.name)}</b><span>${x?'reste':c?'points':'total'}<strong>${p.score}</strong></span></div><div class="hfacts">${facts.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>`;
+  const head=`<div class="hcard"><div class="hrow"><span class="hwho">${av(p,g.players.indexOf(p))}<b>${esc(p.name)}</b></span><span>${x?'reste':c?'points':'total'}<strong>${p.score}</strong></span></div><div class="hfacts">${facts.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>`;
   let run=x?g.start:0;const rows=[];
   p.turns.forEach((t,i)=>{
     if(x){if(!t.bust)run-=t.pts}else run+=t.pts;
@@ -651,7 +651,7 @@ function stamp(txt,p,sub){
 }
 function sheet(title,text,actions){
   $('#shT').textContent=title;$('#shP').textContent=text;const a=$('#shA');a.innerHTML='';
-  actions.forEach(x=>{const b=document.createElement('button');b.className='sbtn'+(x.primary?' primary':'');b.textContent=x.label;b.onclick=()=>{closeSheet();x.fn&&x.fn()};a.append(b)});
+  actions.forEach(x=>{const b=document.createElement('button');b.className='btn btn--bloc sbtn '+(x.primary?'primary btn--blanc':'btn--contour');b.textContent=x.label;b.onclick=()=>{closeSheet();x.fn&&x.fn()};a.append(b)});
   $('#sheet').hidden=false;const f=a.querySelector('button');if(f)f.focus();
 }
 function closeSheet(){$('#sheet').hidden=true}
@@ -677,7 +677,7 @@ const ACT={
   mult:v=>{S.game.mult=+v;save();renderGame()},
   endturn:()=>validate(),
   undo:()=>undo(),
-  quit:()=>sheet('Abandonner la partie ?','Les scores de cette partie seront perdus.',[{label:'Abandonner',primary:true,fn:home},{label:'Continuer à jouer'}]),
+  quit:()=>sheet('Abandonner la partie\u202f?','Les scores de cette partie seront perdus.',[{label:'Abandonner',primary:true,fn:home},{label:'Continuer à jouer'}]),
   home:()=>home(),
   hist:v=>openHist(v),
   hclose:()=>closeHist(),
