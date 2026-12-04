@@ -126,13 +126,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .strip{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--space-2)) / 2);gap:var(--space-2);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:var(--radius-md)}
 .strip::-webkit-scrollbar{display:none}
 .strip.many{grid-auto-columns:calc((100% - 2 * var(--space-2)) / 2.35)}
-.sp{height:var(--sp-h,64px);border:0;border-radius:var(--radius-md);background:var(--ardoise-2);padding:0 12px;display:flex;align-items:center;gap:10px;text-align:left;color:var(--craie);scroll-snap-align:start;transition:transform .12s}
+.sp{height:var(--sp-h,68px);border:0;border-radius:var(--radius-md);background:var(--ardoise-2);padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:var(--space-1);text-align:left;color:var(--craie);scroll-snap-align:start;transition:transform .12s}
 .sp:active{transform:scale(.98)}
 .sp.on{box-shadow:inset 0 0 0 2px var(--accent)}
-.spn{flex:1;display:flex;flex-direction:column;min-width:0}
-.spn b{font:700 15px/1.25 var(--font-texte);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spn small{font:500 12px/1.3 var(--font-texte);color:var(--craie-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spt{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.spt .av{width:22px;height:22px;font-size:10px}
+.spt b{font:700 15px/1.2 var(--font-texte);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spb{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-2);min-width:0}
 .spv{flex:none;font:600 30px/1 var(--font-score);font-variant-numeric:tabular-nums}
+.spb small{font:500 12px/1.2 var(--font-texte);color:var(--craie-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero{flex:1 1 0;min-height:0;container-type:size;display:flex;flex-direction:column;justify-content:center;color:var(--accent);padding:var(--space-4) 0}
 .hero.bust{--accent:var(--bust)}
 .hero.enter .hin{animation:enter .42s cubic-bezier(.2,.9,.3,1)}
@@ -296,13 +298,13 @@ td.cur .mk{stroke:var(--corail)}
 .gm .aura .blob{right:auto;left:calc(max(var(--g),50vw - 600px) + 260px);top:calc(50% - 170px);width:380px;height:380px;opacity:.7}
 .gm .strip,.gm .strip.many{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));overflow:visible}
 }
-@media (max-width:379px){.sp .av{display:none}.bar .ib{width:40px;height:40px}.bar>.pastille{padding:0 8px}.endv .pv{display:none}}
+@media (max-width:379px){.bar .ib{width:40px;height:40px}.bar>.pastille{padding:0 8px}.endv .pv{display:none}}
 @media (max-height:760px){
-.gm{--sp-h:56px;--fl-h:56px;--key:46px}
+.gm{--sp-h:62px;--fl-h:56px;--key:46px}
 .gm .bar{padding-top:calc(env(safe-area-inset-top,0px) + var(--space-3));padding-bottom:var(--space-3)}
 }
 @media (max-height:680px){
-.gm{--sp-h:50px;--fl-h:48px;--key:40px}
+.gm{--sp-h:56px;--fl-h:48px;--key:40px}
 .pad{gap:var(--space-3)}
 .fl small{display:none}
 .spv{font-size:26px}
@@ -314,7 +316,9 @@ td.cur .mk{stroke:var(--corail)}
 .board tbody th{padding:2px 4px 2px 8px}
 }
 @media (max-height:600px){
-.gm{--sp-h:46px;--fl-h:44px;--key:36px}
+.gm{--sp-h:50px;--fl-h:44px;--key:36px}
+.spv{font-size:24px}
+.sp{gap:2px}
 .hero{padding:var(--space-2) 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -480,7 +484,7 @@ function heroX(g,p){
   return `<article class="hero${g.bust?' bust':''}" id="hero"><div class="hin"><p class="hlab">${lab}</p><div class="big" style="--n:${String(v).length}" aria-live="polite" aria-label="${x?'Reste':'Total'} ${v}">${v}</div><div class="sub">${sub}</div></div></article>`;
 }
 function stripX(g){
-  return `<div class="strip${g.players.length>2?' many':''}" id="strip">${g.players.map((q,i)=>{const st=stats(q,g);return `<button class="sp${i===g.cur?' on':''}" data-act="hist" data-v="${q.id}" aria-label="Historique de ${esc(q.name)}">${av(q,i)}<span class="spn"><b>${esc(q.name)}</b><small>moy. ${st.n?fr(st.avg):'–'}</small></span><span class="spv">${q.score}</span></button>`}).join('')}</div>`;
+  return `<div class="strip${g.players.length>2?' many':''}" id="strip">${g.players.map((q,i)=>{const st=stats(q,g);return `<button class="sp${i===g.cur?' on':''}" data-act="hist" data-v="${q.id}" aria-label="Historique de ${esc(q.name)}"><span class="spt">${av(q,i)}<b>${esc(q.name)}</b></span><span class="spb"><span class="spv">${q.score}</span><small>moy. ${st.n?fr(st.avg):'–'}</small></span></button>`}).join('')}</div>`;
 }
 const dl=d=>d.n===0?'Raté':d.n===25?(d.m===2?'Bull':'25'):(d.m===3?'T':d.m===2?'D':'')+d.n;
 const mark=m=>!m?'':`<svg class="mk" viewBox="0 0 32 32" role="img" aria-label="${Math.min(m,3)} sur 3"><path d="M9 23L23 9"/>${m>1?'<path d="M9 9l14 14"/>':''}${m>2?'<circle cx="16" cy="16" r="13"/>':''}</svg>`;
