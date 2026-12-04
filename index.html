@@ -112,15 +112,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .cta .legende{margin:0}
 @media (min-width:600px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.mode:last-child:nth-child(odd){grid-column:auto}}
 
-/* Commun aux écrans suivants (repris à leur étape) */
-.ib.wide{width:auto;padding:0 14px;display:inline-flex;gap:6px;align-items:center;font:800 14px var(--font-texte);border-radius:999px}
-.ib.wide svg{width:18px;height:18px}
-.ghost{border:1.5px solid var(--line);background:none;border-radius:999px;font:800 15px var(--font-texte);padding:0 18px;min-height:48px;display:inline-flex;align-items:center;gap:8px}
-.ghost:disabled{opacity:.35}
-.go{width:100%;border:0;border-radius:999px;background:var(--ink);color:var(--on);font:900 20px var(--font-texte);padding:0 26px;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:transform .15s}
-.go:active{transform:scale(.98)}
-.go span{flex:none}
-
 /* Partie (accent citron ; Cricket : corail) */
 .gm{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;overflow:hidden}
 .gm>:not(.aura){z-index:1}
@@ -128,10 +119,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .gm .aura .blob{width:300px;height:300px;right:-178px;top:150px;opacity:.85}
 .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-2);padding-top:calc(env(safe-area-inset-top,0px) + var(--space-4));padding-bottom:var(--space-4)}
 .bl{display:flex;gap:var(--space-2)}
-.bar>.pastille{justify-self:center;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.bar-t{text-align:center;line-height:1.15}
-.bar-t b{display:block;font:800 17px var(--font-texte);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-t span{font-size:13px;color:var(--mute);white-space:nowrap}
+.bar>.pastille{display:block;justify-self:center;max-width:100%;line-height:24px;overflow:hidden;text-overflow:ellipsis}
 .main{display:flex;flex-direction:column;min-height:0}
 .strip{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--space-2)) / 2);gap:var(--space-2);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:var(--radius-md)}
 .strip::-webkit-scrollbar{display:none}
@@ -212,46 +200,44 @@ td.cur .mk{stroke:var(--corail)}
 .pave.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pad .hint{margin:0;text-align:center}
 
-/* Récap */
-.endv{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%}
-.endv>*{width:100%;max-width:560px;margin-inline:auto}
-.prog{display:flex;align-items:center;gap:10px;padding-bottom:10px}
-.segs{flex:1;display:flex;gap:4px}
-.segs i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background-color .2s}
-.segs i.on{background:var(--ink)}
-.ib.sm{width:34px;height:34px;border-radius:50%}
+/* Récap de fin (Victoire : abricot ; classement : corail ; graphique : lagon) */
+.endv{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;overflow:hidden}
+.endv>:not(.aura){width:100%;max-width:560px;margin-inline:auto;z-index:1}
+.endv .aura .b1{width:340px;height:170px;left:-150px;top:-60px;opacity:.9}
+.endv .aura .b2{width:520px;height:240px;left:calc(50% - 235px);bottom:-110px;opacity:.95}
+.prog{display:flex;align-items:center;gap:10px;padding-bottom:var(--space-2)}
+.segs{flex:1;display:flex;gap:6px}
+.segs i{flex:1;height:4px;border-radius:var(--radius-pill);background:rgba(245,242,234,.3);transition:background-color .2s}
+.segs i.on{background:var(--craie)}
+.ib.sm{width:34px;height:34px}
+.ib.sm svg{width:18px;height:18px}
 .stories{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
 .stories::-webkit-scrollbar{display:none}
-.story{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;border-radius:28px;background:var(--c);color:var(--on);position:relative;overflow:hidden auto;padding:24px 22px;display:flex;flex-direction:column;cursor:pointer}
-.story.dark{background:var(--s1);color:var(--ink)}
-.story.paper{background:var(--ink);color:var(--on)}
-.lab{font:800 19px/1.2 var(--font-texte);margin:0}
-.sname{font:900 clamp(56px,17vw,104px)/.86 var(--font-texte);font-stretch:120%;letter-spacing:-.05em;margin:8px 0 12px;overflow-wrap:anywhere}
-.sname.s{font-size:clamp(72px,25vw,136px)}
-.sname.l{font-size:clamp(40px,11vw,72px)}
-.sline{font:700 19px/1.3 var(--font-texte);margin:0;max-width:26ch}
-.facts{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:24px 0 18px}
-.fact b{display:block;font:900 58px/.9 var(--font-texte);font-stretch:64%;letter-spacing:-.02em}
-.fact span{font:700 15px var(--font-texte)}
-.checker{flex:none;height:28px;margin:0 -22px -24px;background:conic-gradient(var(--on) 25%,transparent 0 50%,var(--on) 0 75%,transparent 0) 0 0/28px 28px}
-.huge{font:900 clamp(150px,56vw,300px)/.78 var(--font-texte);font-stretch:62%;letter-spacing:-.045em;margin:auto 0 14px}
-.st{font:900 32px/1 var(--font-texte);font-stretch:115%;letter-spacing:-.03em;margin:0}
-.rank{list-style:none;margin:18px 0 0;padding:0}
-.rank li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.rk{font:900 56px/1 var(--font-texte);font-stretch:62%;color:var(--c)}
-.rn{font:800 21px/1.15 var(--font-texte);overflow:hidden}
-.rn small{display:block;font:600 14px/1.3 var(--font-texte);color:var(--mute);margin-top:2px}
-.rv{font:900 42px/1 var(--font-texte);font-stretch:68%;white-space:nowrap;text-align:right}
-.rv small{font:700 13px var(--font-texte);color:var(--mute);margin-right:4px}
-.bars{display:grid;gap:16px;margin-top:22px}
-.br{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) auto;align-items:center;gap:10px}
-.br span{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.br i{display:block;height:30px;border-radius:7px;background:var(--c);border:2px solid var(--on);min-width:8px}
-.br b{font:900 26px var(--font-texte);font-stretch:68%;white-space:nowrap}
-.tot{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:2px solid var(--on);padding-top:14px}
-.tot b{display:block;font:900 44px/.95 var(--font-texte);font-stretch:64%}
-.tot span{font:700 14px/1.2 var(--font-texte)}
-.eact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.story{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden auto;display:flex;flex-direction:column;padding:var(--space-4) 0;cursor:pointer;container-type:inline-size;color:var(--accent)}
+.sin{margin-block:auto}
+.heros{text-align:center}
+.acc{margin:0 0 var(--space-4);font:600 18px/1.25 var(--font-display)}
+.chif{margin:0;font-family:var(--font-display);font-weight:800;line-height:.95;letter-spacing:-.03em;font-size:min(88px,calc(100cqw / (var(--n,3) * .8)));font-variant-numeric:tabular-nums}
+.chif.glow{text-shadow:var(--glow-abricot)}
+.unit{margin:var(--space-4) 0 0;font:700 22px/1.15 var(--font-display)}
+.phr{margin:var(--space-4) auto 0;max-width:320px;font:400 16px/24px var(--font-texte)}
+.story .stats{margin-top:40px}
+.st{margin:0;font:700 26px/1.15 var(--font-display);letter-spacing:-.01em}
+.rank{list-style:none;margin:var(--space-5) 0 0;padding:0;display:grid;gap:var(--space-2)}
+.rank li{display:grid;grid-template-columns:20px 30px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px var(--space-4);border-radius:var(--radius-md);background:var(--ardoise-2)}
+.rk{font:600 26px/1 var(--font-score);text-align:center}
+.rn{font:700 17px/1.2 var(--font-texte);color:var(--craie);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rn small{display:block;font:500 13px/18px var(--font-texte);color:var(--craie-muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.rv{font:600 30px/1 var(--font-score);color:var(--craie);white-space:nowrap;text-align:right}
+.rv small{font:500 13px var(--font-texte);color:var(--craie-muted);margin-right:4px}
+.bars{display:grid;gap:14px;margin-top:var(--space-5)}
+.br{display:grid;grid-template-columns:minmax(0,6em) minmax(0,1fr) auto;align-items:center;gap:12px}
+.br span{font:700 15px/1.2 var(--font-texte);color:var(--craie);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br i{display:block;height:24px;border-radius:var(--radius-sm);background:var(--lagon);min-width:6px}
+.br b{font:600 26px/1 var(--font-score);white-space:nowrap}
+.story .tots{margin-top:var(--space-6);grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--space-4)}
+.eact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:var(--space-4);padding-bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px))}
+.eact svg{width:20px;height:20px}
 
 /* Feuille et toasts */
 .hist-bg{position:fixed;inset:0;z-index:48;background:rgba(0,0,0,.62);display:flex;justify-content:flex-end}
@@ -307,7 +293,7 @@ td.cur .mk{stroke:var(--corail)}
 .gm .aura .blob{right:auto;left:calc(max(var(--g),50vw - 600px) + 260px);top:calc(50% - 170px);width:380px;height:380px;opacity:.7}
 .gm .strip,.gm .strip.many{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));overflow:visible}
 }
-@media (max-width:379px){.sp .av{display:none}}
+@media (max-width:379px){.sp .av{display:none}.bar .ib{width:40px;height:40px}.bar>.pastille{padding:0 8px}.endv .pv{display:none}}
 @media (max-height:760px){
 .gm{--sp-h:56px;--fl-h:56px;--key:46px}
 .gm .bar{padding-top:calc(env(safe-area-inset-top,0px) + var(--space-3));padding-bottom:var(--space-3)}
@@ -368,20 +354,21 @@ td.cur .mk{stroke:var(--corail)}
 </section>
 
 <section id="end" class="screen endv gut" hidden>
-  <div class="bar">
-    <div class="bl"><button class="ib" data-act="home" aria-label="Fermer le récap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ib" data-act="hist" aria-label="Historique des volées" title="Historique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/></svg></button></div>
-    <div class="bar-t"><b>Récap</b><span id="eSub"></span></div>
-    <button class="ib wide" data-act="undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-4"/></svg>Corriger</button>
-  </div>
+  <div class="aura" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+  <header class="bar">
+    <div class="bl"><button class="ib" data-act="home" aria-label="Fermer le récap" title="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ib" data-act="hist" aria-label="Historique des volées" title="Historique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/></svg></button></div>
+    <span class="pastille pastille--indigo" id="eSub"></span>
+    <button class="ib" data-act="undo" aria-label="Corriger la dernière volée" title="Corriger"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+  </header>
   <div class="prog">
-    <button class="ib sm" data-act="prev" aria-label="Carte précédente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="ib sm" data-act="prev" aria-label="Carte précédente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <div class="segs" id="segs"></div>
-    <button class="ib sm" data-act="next" aria-label="Carte suivante"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="ib sm" data-act="next" aria-label="Carte suivante"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
   <div class="stories" id="stories"></div>
   <div class="eact">
-    <button class="go" data-act="again"><span>Revanche</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 01-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></button>
-    <button class="ghost" data-act="home">Nouvelle partie</button>
+    <button class="btn btn--blanc" data-act="home">Nouvelle partie</button>
+    <button class="btn btn--primaire" data-act="again">Revanche<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 01-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></button>
   </div>
 </section>
 </main>
@@ -581,35 +568,41 @@ function undo(quiet){if(!S.hist.length)return;S.game=JSON.parse(S.hist.pop());S.
 function home(){S.screen='setup';S.game=null;S.hist=[];save();render()}
 
 /* Récap façon stories */
+const lw=d=>d.n===0?'Raté':d.n===25?(d.m===2?'Bull':'25'):(d.m===3?'Triple ':d.m===2?'Double ':'')+d.n;
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const stat=([l,v])=>`<div class="stat"><span>${l}</span><b>${v}</b></div>`;
 function recap(g){
   const ps=g.players.map(p=>({p,s:stats(p,g)}));
   const wk=id=>g.winners.includes(id)?1:0;
   const rank=ps.slice().sort((a,b)=>wk(b.p.id)-wk(a.p.id)||(g.mode==='x01'?a.p.score-b.p.score:b.p.score-a.p.score)||(g.mode==='cricket'?closed(b.p)-closed(a.p):0)||b.s.avg-a.s.avg);
   const W=g.players.filter(p=>wk(p.id)),w=W[0],ws=stats(w,g),cards=[];
-  const tie=W.length>1,name=tie?W.map(p=>p.name).join(' & '):w.name;
+  const tie=W.length>1,name=tie?W.map(p=>p.name).join(' & '):w.name,cr=g.mode==='cricket';
   const line=tie?`à égalité avec ${w.score} points chacun.`:g.mode==='x01'?`termine son ${g.start} en ${plural(ws.n,'volée')}, soit ${ws.darts} fléchettes.`:g.mode==='max'?`avec ${w.score} points en ${g.rounds} volées.`:`ferme tout le tableau avec ${plural(w.score,'point')}.`;
-  const f1=g.mode==='cricket'?[fr(ws.mpr,2),'touches par volée']:[fr(ws.avg),'points par volée'];
-  const f2=g.mode==='cricket'?[ws.n,'volées jouées']:[ws.best,'meilleure volée'];
-  cards.push(`<article class="story" style="--c:${w.color}"><p class="lab">${tie?'Égalité entre':'Victoire pour'}</p><h3 class="sname${name.length>9?' l':name.length<=5?' s':''}">${esc(name)}</h3><p class="sline">${line}</p><div class="facts"><div class="fact"><b>${f1[0]}</b><span>${f1[1]}</span></div><div class="fact"><b>${f2[0]}</b><span>${f2[1]}</span></div></div><div class="checker"></div></article>`);
+  const big=tie?String(w.score):cr?fr(ws.mpr,2):fr(ws.avg),unit=tie?'points chacun':cr?'touches par volée':'de moyenne par volée';
+  const lt=w.turns.at(-1),co=lt&&lt.darts&&lt.darts.length?lw(lt.darts.at(-1)):'–';
+  const facts=g.mode==='x01'?[['Volées jouées',ws.n],['Checkout gagnant',co],['Meilleure volée',ws.best],['Fléchettes lancées',ws.darts]]
+    :g.mode==='max'?[['Total',w.score],['Meilleure volée',ws.best],['Fléchettes lancées',ws.darts],['Triples touchés',ws.tri]]
+    :[['Points',w.score],['Volées jouées',ws.n],['Record de touches',ws.best],['Numéros fermés',closed(w)+'/7']];
+  cards.push(`<article class="story" style="--accent:var(--abricot)"><div class="sin"><div class="heros"><p class="acc">${tie?'Égalité parfaite':'Bien joué, '+esc(name)+' !'}</p><p class="chif glow" style="--n:${big.length}">${big}</p><p class="unit">${unit}</p><p class="phr">${esc(name)} ${line}</p></div>${tie?'':`<div class="stats">${facts.map(stat).join('')}</div>`}</div></article>`);
   let best=null;
   for(const p of g.players)p.turns.forEach((t,i)=>{const v=g.mode==='cricket'?t.marks:(t.bust?0:t.pts);if(v>0&&(!best||v>best.v))best={v,p,i}});
   if(best){
-    const c=best.p.color!==w.color?best.p.color:(COLORS.find(c=>!g.players.some(q=>q.color===c))||COLORS[(COLORS.indexOf(w.color)+2)%8]);
-    cards.push(`<article class="story" style="--c:${c}"><p class="lab">La plus grosse volée</p><div class="huge">${best.v}</div><p class="sline">${g.mode==='cricket'?'touches':'points'}, signée ${esc(best.p.name)} à la volée ${best.i+1}.</p></article>`);
+    const t=best.p.turns[best.i],ds=t.darts&&t.darts.length?' : '+t.darts.map(dl).join(', '):'';
+    cards.push(`<article class="story" style="--accent:var(--abricot)"><div class="sin"><div class="heros"><p class="acc">La plus grosse volée</p><p class="chif glow" style="--n:${String(best.v).length}">${best.v}</p><p class="unit">${cr?'touches':'points'}</p><p class="phr">Signée ${esc(best.p.name)} à la volée ${best.i+1}${ds}.</p></div></div></article>`);
   }
-  cards.push(`<article class="story dark"><h3 class="st">Classement</h3><ol class="rank">${rank.map(({p,s},i)=>{
+  cards.push(`<article class="story" style="--accent:var(--corail)"><div class="sin"><h3 class="st">Classement</h3><ol class="rank">${rank.map(({p,s},i)=>{
     const v=g.mode==='x01'?(wk(p.id)?'<small>fini</small>0':`<small>reste</small>${p.score}`):`${p.score}<small style="margin:0 0 0 4px">pts</small>`;
-    const sub=g.mode==='cricket'?`${closed(p)}/7 fermés · ${fr(s.mpr,2)} touches/volée`:`${plural(s.n,'volée')} · moy. ${fr(s.avg)}`;
-    return `<li style="--c:${p.color}"><span class="rk">${i+1}</span><span class="rn">${esc(p.name)}<small>${sub}</small></span><span class="rv">${v}</span></li>`}).join('')}</ol></article>`);
+    const sub=cr?`${closed(p)}/7 fermés · ${fr(s.mpr,2)} touches/volée`:`${plural(s.n,'volée')} · moy. ${fr(s.avg)}`;
+    return `<li><span class="rk">${i+1}</span>${av(p,g.players.indexOf(p))}<span class="rn">${esc(p.name)}<small>${sub}</small></span><span class="rv">${v}</span></li>`}).join('')}</ol></div></article>`);
   const mx=Math.max(...ps.map(x=>x.s.avg),0.01);
   const tot=g.mode==='cricket'?[[ps.reduce((a,x)=>a+closed(x.p),0),'numéros fermés'],[ps.reduce((a,x)=>a+x.s.marks,0),'touches au total'],[ps.reduce((a,x)=>a+x.p.score,0),'points marqués']]
     :[[ps.reduce((a,x)=>a+x.s.n180,0),'volées à 180'],[ps.reduce((a,x)=>a+x.s.tri,0),'triples touchés'],g.mode==='x01'?[ps.reduce((a,x)=>a+x.s.bust,0),'busts']:[ps.reduce((a,x)=>a+x.s.sum,0),'points au total']];
-  cards.push(`<article class="story paper"><h3 class="st">${g.mode==='cricket'?'Touches par volée':'Moyenne par volée'}</h3><div class="bars">${ps.map(({p,s})=>`<div class="br" style="--c:${p.color}"><span>${esc(p.name)}</span><i style="width:${Math.max(4,s.avg/mx*100).toFixed(1)}%"></i><b>${fr(s.avg,g.mode==='cricket'?2:1)}</b></div>`).join('')}</div><div class="tot">${tot.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div></article>`);
+  cards.push(`<article class="story" style="--accent:var(--lagon)"><div class="sin"><h3 class="st">${cr?'Touches par volée':'Moyenne par volée'}</h3><div class="bars">${ps.map(({p,s})=>`<div class="br"><span>${esc(p.name)}</span><i style="width:${Math.max(4,s.avg/mx*100).toFixed(1)}%"></i><b>${fr(s.avg,cr?2:1)}</b></div>`).join('')}</div><div class="stats tots">${tot.map(([v,l])=>stat([cap(l),v])).join('')}</div></div></article>`);
   return cards;
 }
 function renderEnd(){
   const g=S.game,turns=Math.max(...g.players.map(p=>p.turns.length));
-  $('#eSub').textContent=modeLabel(g)+' · '+plural(turns,'volée');
+  $('#eSub').innerHTML=(g.mode==='x01'?g.start:g.mode==='max'?'Score max':'Cricket')+`<span class="pv"> · ${plural(turns,'volée')}</span>`;$('#eSub').title=modeLabel(g);
   const cards=recap(g);
   $('#stories').innerHTML=cards.join('');
   $('#segs').innerHTML=cards.map((_,i)=>`<i class="${i<=storyIdx?'on':''}"></i>`).join('');
