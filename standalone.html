@@ -171,6 +171,22 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .pave.hot .tc:not(.t){box-shadow:inset 0 0 0 1.5px var(--lavande)}
 .tc:focus-visible{box-shadow:var(--focus-ring)}
 
+/* Bulle d'aide Double / Triple : première partie, première volée de chaque joueur */
+.pad>.volee{grid-row:1;grid-column:1}
+.tip{grid-row:1;grid-column:1;position:relative;z-index:2;min-height:var(--fl-h,64px);display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-radius:var(--radius-md);background:var(--lavande);color:var(--sur-accent);box-shadow:var(--ombre-carte)}
+.tip.in{animation:tipin .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes tipin{from{opacity:0;transform:translateY(8px)}}
+.tip::after{content:'';position:absolute;top:100%;left:var(--ax);margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--lavande)}
+.tip p{flex:1;min-width:0;margin:0;font:500 13px/17px var(--font-texte)}
+.tip b{font-weight:800}
+.tip button{flex:none;height:40px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--sur-accent);color:var(--craie);font:700 14px/1 var(--font-texte);white-space:nowrap}
+.tip button:focus-visible{box-shadow:0 0 0 2px var(--lavande),0 0 0 4px var(--sur-accent)}
+.pad{--ax:calc((100% - 4 * var(--space-2)) / 5 + var(--space-2) / 2)}
+.gm[data-mode=cricket] .pad{--ax:calc((100% - 2 * var(--space-2)) / 3 + var(--space-2) / 2)}
+.pad[data-tip] .volee,.pad[data-tip] .hint{visibility:hidden}
+.pad[data-tip=a] .tc.mod{animation:tipring 1.6s ease-in-out infinite}
+@keyframes tipring{0%,100%{box-shadow:inset 0 0 0 1.5px var(--trait),0 0 0 0 rgba(165,162,255,.6)}50%{box-shadow:inset 0 0 0 1.5px var(--lavande),0 0 0 6px rgba(165,162,255,0)}}
+
 /* Cricket (pas de maquette : dérivé de Partie, accent corail) */
 .hero.cr{flex:none;container-type:normal;padding:var(--space-4) 0 var(--space-3)}
 .crow2{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}
@@ -321,7 +337,8 @@ td.cur .mk{stroke:var(--corail)}
 .hero{padding:var(--space-2) 0}
 }
 @media (prefers-reduced-motion:reduce){
-.hero.enter .hin,.stamp,.sheet,.hist{animation-duration:.01s}
+.hero.enter .hin,.stamp,.sheet,.hist,.tip.in{animation-duration:.01s}
+.pad[data-tip=a] .tc.mod{animation:none;box-shadow:inset 0 0 0 1.5px var(--lavande)}
 .btn,.tc,.sp,.mode,.vt,.num{transition:none}
 }
 </style>
@@ -506,6 +523,17 @@ function padC(g){
   const slots=[0,1,2].map(i=>{const d=g.darts[i];return d?`<div class="fl f"><b>${dl(d)}</b><small>${d.pts?'+'+d.pts+' pts':d.m?plural(d.m,'touche'):'raté'}</small></div>`:`<div class="fl${i===n?' nx':''}"><b>·</b><small>${i+1}${i?'e':'re'} fléchette</small></div>`}).join('');
   return `<div class="volee" aria-label="Volée en cours">${slots}<button class="fl vt${full?' ok':''}" data-act="endturn" id="endT" aria-label="Valider la volée (${plural(mk,'touche')})"><b>${mk}</b><small>valider</small></button></div><div class="pave c3" role="group" aria-label="Multiplicateur"><button class="tc t mod" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t rate" data-act="miss" ${off}>Raté</button></div><p class="hint legende">Choisis Double ou Triple, puis touche le numéro dans le tableau. Le Bull n'a pas de triple.</p>`;
 }
+/* Tutoriel Double / Triple : première partie sur cet appareil, première volée de chaque joueur */
+const TUTO='volee:tuto';
+let tutoVu=(()=>{try{return localStorage.getItem(TUTO)==='1'}catch(e){return false}})(),tipOff=null;
+function tutoFini(){if(tutoVu)return;tutoVu=true;try{localStorage.setItem(TUTO,'1')}catch(e){}}
+function tip(g,p,anim){
+  if(tutoVu||g.round!==1||g.over||g.darts.length||g.bust||tipOff===p.id)return '';
+  const c=g.mode==='cricket',M=g.mult,nom=M===3?'Triple':'Double';
+  const t=M>1?`<b>${nom} activé.</b> ${c?`Touche le numéro dans le tableau, il compte pour ${M} touches.`:`Touche le chiffre visé\u00a0: ${M===3?'T':'D'}20\u00a0= ${20*M}\u00a0points.`}`
+    :`<b>Double ou triple\u202f?</b> Touche d'abord Double ou Triple, puis ${c?'le numéro dans le\u00a0tableau':'le chiffre\u00a0visé'}.`;
+  return `<div class="tip${anim?' in':''}" id="tip" role="note"><p>${t}</p><button data-act="tipok">Compris</button></div>`;
+}
 function renderGame(anim){
   const g=S.game,p=g.players[g.cur];
   $('#game').dataset.mode=g.mode;
@@ -514,7 +542,10 @@ function renderGame(anim){
   $('#undo').disabled=!S.hist.length;
   const c=g.mode==='cricket';
   $('#gMain').innerHTML=c?heroC(g,p)+board(g):stripX(g)+heroX(g,p);
-  $('#pad').innerHTML=c?padC(g):padX(g);
+  if(g.round>1)tutoFini();
+  const pad=$('#pad'),ti=tip(g,p,anim);
+  pad.innerHTML=ti+(c?padC(g):padX(g));
+  if(ti)pad.dataset.tip=g.mult>1?'b':'a';else delete pad.dataset.tip;
   if(anim)$('#hero').classList.add('enter');
   const on=document.querySelector('.sp.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'});
 }
@@ -680,6 +711,7 @@ const ACT={
   miss:()=>hit(0),
   mult:v=>{S.game.mult=+v;save();renderGame()},
   endturn:()=>validate(),
+  tipok:()=>{tipOff=S.game.players[S.game.cur].id;renderGame()},
   undo:()=>undo(),
   quit:()=>sheet('Abandonner la partie\u202f?','Les scores de cette partie seront perdus.',[{label:'Abandonner',primary:true,fn:home},{label:'Continuer à jouer'}]),
   home:()=>home(),
