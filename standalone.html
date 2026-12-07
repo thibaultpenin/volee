@@ -272,8 +272,11 @@ td.cur .mk{stroke:var(--corail)}
 .hhead h3{margin:0;font:700 26px/1.15 var(--font-display);letter-spacing:-.01em}
 .htabs{display:flex;gap:var(--space-2);overflow-x:auto;scrollbar-width:none;padding:2px 2px var(--space-4)}
 .htabs::-webkit-scrollbar{display:none}
-.ht{flex:0 0 auto;border:0;background:var(--ardoise-2);color:var(--craie);border-radius:var(--radius-pill);font:700 15px/1 var(--font-texte);padding:0 var(--space-4);min-height:40px;white-space:nowrap}
-.ht[aria-pressed=true]{background:var(--accent);color:var(--sur-accent)}
+.ht{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--space-2);border:0;background:var(--ardoise-2);color:var(--craie);border-radius:var(--radius-pill);font:700 15px/1 var(--font-texte);padding:0 var(--space-4) 0 6px;min-height:40px;white-space:nowrap}
+.ht .av{width:28px;height:28px;font-size:11px}
+/* Code couleur : l'onglet et tout le panneau prennent la couleur du joueur (celle de sa pastille) */
+.ht[aria-pressed=true]{background:var(--pc);color:var(--sur-accent)}
+.ht[aria-pressed=true] .av{background:var(--sur-accent);color:var(--pc)}
 .hbody{overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(var(--space-5) + env(safe-area-inset-bottom,0px))}
 .hcard{background:var(--ardoise-2);border-radius:var(--radius-md);padding:var(--space-4)}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
@@ -411,7 +414,7 @@ td.cur .mk{stroke:var(--corail)}
 {
 const COLORS=['#C6FF3D','#FF4FB0','#3DE8FF','#FFE53D','#FF8A3D','#B49CFF','#4DFFB0','#FF6B6B'];
 /* Affichage seulement : chaque joueur garde sa couleur en données, l'avatar prend un accent de la charte */
-const AVC=['--lavande','--corail','--abricot','--lagon'];
+const AVC=['--lavande','--corail','--abricot','--lagon','--citron'];
 const avc=p=>`var(${AVC[Math.max(0,COLORS.indexOf(p.color))%AVC.length]})`;
 const av=(p,i)=>`<span class="av" style="--av:${avc(p)}" aria-hidden="true">${i+1}</span>`;
 const MODES={
@@ -663,7 +666,8 @@ $('#hist').addEventListener('click',e=>{if(e.target.id==='hist')closeHist()});
 const chip=d=>`<span class="hd${d.n===0?' miss':mx(d)}">${dl(d)}</span>`;
 function renderHist(){
   const g=S.game,p=g.players.find(q=>q.id===histId)||g.players[0],st=stats(p,g),x=g.mode==='x01',c=g.mode==='cricket';
-  $('#hTabs').innerHTML=g.players.map(q=>`<button class="ht" data-act="hist" data-v="${q.id}" aria-pressed="${q.id===p.id}">${esc(q.name)}</button>`).join('');
+  $('.hist').style.setProperty('--accent',avc(p));
+  $('#hTabs').innerHTML=g.players.map((q,i)=>`<button class="ht" style="--pc:${avc(q)}" data-act="hist" data-v="${q.id}" aria-pressed="${q.id===p.id}">${av(q,i)}${esc(q.name)}</button>`).join('');
   const facts=c?[[fr(st.mpr,2),'touches par volée'],[closed(p)+'/7','numéros fermés'],[st.best,'record de touches'],[st.n,'volées']]
     :[[fr(st.avg),'moyenne'],[st.best,'meilleure volée'],[st.darts,'fléchettes'],x?[st.bust,'busts']:[st.n+'/'+g.rounds,'volées']];
   const head=`<div class="hcard"><div class="hrow"><span class="hwho">${av(p,g.players.indexOf(p))}<b>${esc(p.name)}</b></span><span>${x?'reste':c?'points':'total'}<strong>${p.score}</strong></span></div><div class="hfacts">${facts.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>`;
