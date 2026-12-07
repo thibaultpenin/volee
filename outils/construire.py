@@ -40,7 +40,7 @@ appli = RACINE / 'appli'
 
 # 3. Service worker : l'appli s'ouvre tout de suite depuis le cache, même sans réseau,
 #    et se met à jour en arrière-plan (nouvelle version au lancement suivant).
-empreinte = hashlib.sha256(page.encode() + (appli / 'manifest.webmanifest').read_bytes()).hexdigest()[:10]
+empreinte = hashlib.sha256(page.encode() + b''.join((appli / f).read_bytes() for f in ('manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'))).hexdigest()[:10]
 (appli / 'sw.js').write_text('''// Généré par outils/construire.py : ne pas modifier à la main.
 const V='volee-%s',POLICES='volee-polices';
 const COEUR=['./','index.html','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];

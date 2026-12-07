@@ -1,10 +1,40 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&display=block">
+<!-- Source de l'icône de l'appli : cible + fléchette, charte Volée (ardoise, halo irisé, citron, grain).
+     Rendu 1024 px puis réduit en appli/icone-512.png, icone-192.png et icone-180.png. -->
 <style>
 html,body{margin:0}
 .ic{width:1024px;height:1024px;background:#1a1a19;position:relative;overflow:hidden}
-.ring{position:absolute;inset:96px;border-radius:50%;filter:blur(26px);
- background:radial-gradient(closest-side,rgba(26,26,25,0) 0 50%,#3fc9d1 58%,#bdf3f5 63%,#a5a2ff 70%,#f4928a 79%,#4f8f2a 89%,rgba(26,26,25,0) 100%)}
-.v{position:absolute;inset:0;display:grid;place-items:center;font:800 500px/1 "Unbounded";letter-spacing:-.04em;color:#d4f26a;text-shadow:0 0 70px rgba(212,242,106,.45);padding-top:30px}
-.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-</style></head><body><div class="ic"><div class="ring"></div><div class="v">V</div><div class="grain"></div></div></body></html>
+.halo{position:absolute;left:6px;top:158px;width:860px;height:860px;border-radius:50%;filter:blur(26px);
+ background:radial-gradient(closest-side,rgba(26,26,25,0) 0 63%,#3fc9d1 69%,#bdf3f5 73%,#a5a2ff 79%,#f4928a 85%,#4f8f2a 92%,rgba(26,26,25,0) 100%)}
+svg{position:absolute;inset:0}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body><div class="ic"><div class="halo"></div>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs>
+  <filter id="lueur" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="34" flood-color="#d4f26a" flood-opacity=".42"/></filter>
+  <filter id="ombre" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer></filter>
+  <linearGradient id="fut" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f2ea"/><stop offset="1" stop-color="#cfcabb"/></linearGradient>
+  <g id="flechette">
+   <path d="M0 0 L76 -10 L76 10 Z" fill="#a9a69e"/>
+   <rect x="64" y="-31" width="196" height="62" rx="26" fill="url(#fut)"/>
+   <rect x="112" y="-31" width="9" height="62" fill="#1a1a19" opacity=".5"/>
+   <rect x="142" y="-31" width="9" height="62" fill="#1a1a19" opacity=".5"/>
+   <rect x="172" y="-31" width="9" height="62" fill="#1a1a19" opacity=".5"/>
+   <rect x="202" y="-31" width="9" height="62" fill="#1a1a19" opacity=".5"/>
+   <rect x="252" y="-13" width="108" height="26" rx="8" fill="#f5f2ea"/>
+   <path d="M318 -10 L404 -112 L486 -112 L452 -10 Z" fill="#a5a2ff"/>
+   <path d="M318 10 L404 112 L486 112 L452 10 Z" fill="#8e8af0"/>
+   <rect x="318" y="-8" width="166" height="16" rx="5" fill="#5a43d6"/>
+  </g>
+ </defs>
+ <g filter="url(#lueur)">
+  <circle cx="436" cy="588" r="276" fill="#d4f26a"/>
+  <circle cx="436" cy="588" r="224" fill="#1a1a19"/>
+  <circle cx="436" cy="588" r="172" fill="#d4f26a"/>
+  <circle cx="436" cy="588" r="120" fill="#1a1a19"/>
+  <circle cx="436" cy="588" r="68" fill="#f4928a"/>
+ </g>
+ <g transform="translate(456 610) rotate(-45)" filter="url(#ombre)"><use href="#flechette"/></g>
+ <g transform="translate(436 588) rotate(-45)"><use href="#flechette"/></g>
+</svg>
+<div class="grain"></div></div></body></html>
