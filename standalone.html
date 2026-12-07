@@ -16,18 +16,18 @@
    Cricket et listes corail, records et victoire abricot, graphiques lagon. */
 :root{color-scheme:dark;--top:var(--ardoise);
 --ardoise:#1a1a19;--ardoise-2:#242423;--ardoise-3:#2f2f2d;--trait:#3d3d3a;--craie:#f5f2ea;--craie-muted:#a9a69e;
---citron:#d4f26a;--lavande:#a5a2ff;--abricot:#ffc45e;--corail:#f4928a;--lagon:#3fc9d1;--indigo:#5a43d6;--bust:#ff6a55;--sur-accent:var(--ardoise);
+--citron:#d4f26a;--lavande:#a5a2ff;--abricot:#ffc45e;--corail:#f4928a;--lagon:#3fc9d1;--ciel:#8ec5ff;--rose:#ff8fd2;--menthe:#7be3a8;--indigo:#5a43d6;--bust:#ff6a55;--sur-accent:var(--ardoise);
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
 --radius-sm:8px;--radius-md:16px;--radius-lg:28px;--radius-pill:999px;
 --glow-abricot:0 0 40px rgba(255,196,94,.45);--glow-citron:0 0 40px rgba(212,242,106,.40);--ombre-carte:0 24px 48px rgba(0,0,0,.55);--focus-ring:0 0 0 2px var(--ardoise),0 0 0 4px var(--citron-ink);
 --font-display:"Unbounded","Arial Black",system-ui,sans-serif;--font-texte:"Figtree",system-ui,-apple-system,sans-serif;--font-score:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
 --accent:var(--citron);
---citron-ink:var(--citron);--lavande-ink:var(--lavande);--abricot-ink:var(--abricot);--corail-ink:var(--corail);--lagon-ink:var(--lagon);--accent-ink:var(--citron-ink);--blanc:#f5f2ea;
+--citron-ink:var(--citron);--lavande-ink:var(--lavande);--abricot-ink:var(--abricot);--corail-ink:var(--corail);--lagon-ink:var(--lagon);--ciel-ink:var(--ciel);--rose-ink:var(--rose);--menthe-ink:var(--menthe);--accent-ink:var(--citron-ink);--blanc:#f5f2ea;
 --g:max(var(--space-5),env(safe-area-inset-left,0px));--gr:max(var(--space-5),env(safe-area-inset-right,0px));}
 /* Thème clair : papier craie, mêmes aplats d'accent (texte ardoise dessus), textes d'accent assombris pour rester lisibles */
 :root[data-ton=clair]{color-scheme:light;
 --ardoise:#f2efe6;--ardoise-2:#ffffff;--ardoise-3:#e7e3d8;--trait:#d0cbbd;--craie:#1a1a19;--craie-muted:#5c5952;--sur-accent:#1a1a19;--bust:#b82c0c;
---citron-ink:#4a6800;--lavande-ink:#5146c9;--abricot-ink:#94560a;--corail-ink:#b5364f;--lagon-ink:#00707c;
+--citron-ink:#4a6800;--lavande-ink:#5146c9;--abricot-ink:#94560a;--corail-ink:#b5364f;--lagon-ink:#00707c;--ciel-ink:#005bbb;--rose-ink:#b7006e;--menthe-ink:#176c3c;
 --glow-abricot:none;--glow-citron:none;--ombre-carte:0 16px 36px rgba(48,40,20,.16)}
 :root[data-ton=clair] body::after{mix-blend-mode:multiply;filter:invert(1);opacity:.05}
 :root[data-ton=clair] .aura{mix-blend-mode:multiply;opacity:.8}
@@ -449,7 +449,7 @@ td.cur .mk{stroke:var(--corail-ink)}
 {
 const COLORS=['#C6FF3D','#FF4FB0','#3DE8FF','#FFE53D','#FF8A3D','#B49CFF','#4DFFB0','#FF6B6B'];
 /* Affichage seulement : chaque joueur garde sa couleur en données, l'avatar prend un accent de la charte */
-const AVC=['--lavande','--corail','--abricot','--lagon','--citron'];
+const AVC=['--lavande','--corail','--abricot','--lagon','--citron','--ciel','--rose','--menthe'];
 const avk=p=>AVC[Math.max(0,COLORS.indexOf(p.color))%AVC.length];
 const avc=p=>`var(${avk(p)})`,avci=p=>`var(${avk(p)}-ink)`;
 const av=(p,i)=>`<span class="av" style="--av:${avc(p)}" aria-hidden="true">${i+1}</span>`;
