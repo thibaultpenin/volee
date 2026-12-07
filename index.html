@@ -11,7 +11,7 @@
 /* Volée, charte « Nuit » : chiffre d'abord, une couleur par écran, nuit et matière, tutoiement.
    Valeurs reprises de design-volee/charte/tokens.css. Accent par écran : partie et réglages citron,
    Cricket et listes corail, records et victoire abricot, graphiques lagon. */
-:root{color-scheme:dark;
+:root{color-scheme:dark;--top:var(--ardoise);
 --ardoise:#1a1a19;--ardoise-2:#242423;--ardoise-3:#2f2f2d;--trait:#3d3d3a;--craie:#f5f2ea;--craie-muted:#a9a69e;
 --citron:#d4f26a;--lavande:#a5a2ff;--abricot:#ffc45e;--corail:#f4928a;--lagon:#3fc9d1;--indigo:#5a43d6;--bust:#ff6a55;--sur-accent:var(--ardoise);
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
@@ -37,16 +37,19 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--ardoise);color:var(--craie);font:400 16px/1.5 var(--font-texte);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html{background:var(--top)}
+body{margin:0;background:var(--top);isolation:isolate;color:var(--craie);font:400 16px/1.5 var(--font-texte);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inherit}
 button:disabled{cursor:default}
 button:focus-visible,input:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
 /* Grain : toujours par-dessus, en dernier */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--ardoise)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* Aura : deux halos au plus, jamais sous du texte */
-.aura{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aura{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.35) 18px,#000 52px);mask-image:linear-gradient(transparent,rgba(0,0,0,.35) 18px,#000 52px)}
+.cap{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);z-index:70;pointer-events:none;background:var(--top);-webkit-mask-image:linear-gradient(#000 env(safe-area-inset-top,0px),rgba(0,0,0,.45) calc(env(safe-area-inset-top,0px) + 4px),transparent);mask-image:linear-gradient(#000 env(safe-area-inset-top,0px),rgba(0,0,0,.45) calc(env(safe-area-inset-top,0px) + 4px),transparent)}
 .blob{position:absolute;border-radius:50%;filter:blur(22px);opacity:.95;background:radial-gradient(closest-side,var(--lagon) 0%,#bdf3f5 22%,var(--lavande) 40%,var(--corail) 56%,#4f8f2a 72%,rgba(26,26,25,0) 100%)}
 .blob--chaud{background:radial-gradient(closest-side,var(--abricot) 0%,var(--lavande) 34%,var(--indigo) 58%,#3f7d22 76%,rgba(26,26,25,0) 100%)}
 .blob--anneau{filter:blur(20px);background:radial-gradient(closest-side,rgba(26,26,25,0) 0%,rgba(26,26,25,0) 38%,var(--lagon) 46%,var(--lavande) 56%,var(--corail) 66%,#4f8f2a 78%,rgba(26,26,25,0) 100%)}
@@ -375,10 +378,10 @@ td.cur .mk{stroke:var(--corail-ink)}
 }
 </style>
 
-<script>try{(function(){var p=localStorage.getItem('volee:theme')||'auto',r=document.documentElement,v=r.getAttribute('data-theme');r.setAttribute('data-ton',p==='clair'||(p==='auto'&&(v==='light'||v==='dark'?v==='light':matchMedia('(prefers-color-scheme: light)').matches))?'clair':'sombre')})()}catch(e){}</script>
+<script>try{(function(){var p=localStorage.getItem('volee:theme')||'auto',r=document.documentElement,v=r.getAttribute('data-theme');r.setAttribute('data-ton',p==='clair'||(p==='auto'&&(v==='light'||v==='dark'?v==='light':matchMedia('(prefers-color-scheme: light)').matches))?'clair':'sombre');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',r.getAttribute('data-ton')==='clair'?'#f2efe6':'#1a1a19')})()}catch(e){}</script>
 <main>
 <section id="setup" class="screen setup" hidden>
-  <div class="aura" aria-hidden="true"><div class="blob" style="width:360px;height:200px;right:-180px;top:-110px;opacity:.9"></div></div>
+  <div class="aura" aria-hidden="true"><div class="blob" style="width:360px;height:200px;right:-180px;top:-62px;opacity:.9"></div></div>
   <div class="gut"><div class="wrap">
     <header class="shead">
       <p class="brand">Volée</p>
@@ -435,6 +438,7 @@ td.cur .mk{stroke:var(--corail-ink)}
 <div class="hist-bg" id="hist" hidden><aside class="hist" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="hhead"><h3 id="hT">Historique</h3><button class="ib" data-act="hclose" aria-label="Fermer l'historique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="htabs" id="hTabs" role="group" aria-label="Joueur"></div><div class="hbody" id="hBody"></div></aside></div>
 <div class="sheet-bg" id="sheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><h3 id="shT"></h3><p id="shP"></p><div id="shA"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="cap" aria-hidden="true"></div>
 
 <script>
 {
@@ -454,11 +458,25 @@ const KEY='volee:v1';
 /* Thème : auto (suit le téléphone, ou le lecteur s'il en impose un), sombre ou clair. Préférence de l'appareil, hors état de partie */
 const THEME='volee:theme',mqL=matchMedia('(prefers-color-scheme: light)');
 let themePref=(()=>{try{return localStorage.getItem(THEME)||'auto'}catch(e){return 'auto'}})();
+let voile=0,topHex='';
+function syncTop(){
+  const r=document.documentElement,clair=r.dataset.ton==='clair',base=clair?[242,239,230]:[26,26,25];
+  let c=base,dim=false;const mix=(k,a)=>{c=c.map((v,i)=>v*(1-a)+k[i]*a);dim=true};
+  const scrim=()=>mix(clair?[26,26,25]:[0,0,0],clair?.38:.62),hi=document.getElementById('hist'),sh=document.getElementById('sheet');
+  if(voile>0)mix([12,10,20],voile);
+  if(hi&&!hi.hidden){if(innerWidth>520)scrim();else{c=base;dim=false}}
+  if(sh&&!sh.hidden)scrim();
+  const hex='#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+  if(hex===topHex)return;topHex=hex;
+  if(dim)r.style.setProperty('--top',hex);else r.style.removeProperty('--top');
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',hex));
+}
+addEventListener('resize',syncTop);
 function applyTheme(){
   const r=document.documentElement,v=r.getAttribute('data-theme');
   const clair=themePref==='clair'||(themePref==='auto'&&(v==='light'||v==='dark'?v==='light':mqL.matches));
   r.dataset.ton=clair?'clair':'sombre';
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',clair?'#f2efe6':'#1a1a19');
+  syncTop();
 }
 try{mqL.addEventListener('change',applyTheme)}catch(e){try{mqL.addListener(applyTheme)}catch(e2){}}
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -700,8 +718,8 @@ $('#stories').addEventListener('scroll',()=>{const s=$('#stories'),i=Math.round(
 
 /* Historique des volées (lecture seule) */
 let histId=null;
-function openHist(id){const g=S.game;if(!g)return;histId=id||(g.over?g.winners[0]:g.players[g.cur].id);renderHist();const h=$('#hist');if(h.hidden){h.hidden=false;const b=h.querySelector('[data-act=hclose]');if(b)b.focus({preventScroll:true})}}
-function closeHist(){$('#hist').hidden=true;histId=null}
+function openHist(id){const g=S.game;if(!g)return;histId=id||(g.over?g.winners[0]:g.players[g.cur].id);renderHist();const h=$('#hist');if(h.hidden){h.hidden=false;syncTop();const b=h.querySelector('[data-act=hclose]');if(b)b.focus({preventScroll:true})}}
+function closeHist(){$('#hist').hidden=true;histId=null;syncTop()}
 $('#hist').addEventListener('click',e=>{if(e.target.id==='hist')closeHist()});
 const chip=d=>`<span class="hd${d.n===0?' miss':mx(d)}">${dl(d)}</span>`;
 function renderHist(){
@@ -759,7 +777,7 @@ function fireworks(){
     for(let i=0;i<14;i++)pt.push({x,y,vx:(Math.random()-.5)*base*.9,vy:(Math.random()-.5)*base*.9,life:1,d:.016,c:'#fffbe8',g:1})
   };
   let t0=0,last=0,raf=0,next=0;
-  const stop=()=>{cancelAnimationFrame(raf);removeEventListener('resize',size);cv.remove();fxStop=null};fxStop=stop;
+  const stop=()=>{cancelAnimationFrame(raf);removeEventListener('resize',size);cv.remove();fxStop=null;voile=0;syncTop()};fxStop=stop;
   const frame=now=>{
     if(!t0)t0=last=now;const t=now-t0,f=Math.min(3,(now-last)/16.67);last=now;
     while(next<plan.length&&plan[next][0]<=t){const [,px,py,now0]=plan[next++],tx=px*W,ty=py*H;
@@ -767,6 +785,7 @@ function fireworks(){
     ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
     const veil=(document.documentElement.dataset.ton==='clair'?.82:.55)*Math.min(1,t/220)*Math.min(1,Math.max(0,(T-t)/600));
     if(veil>0){ctx.fillStyle=`rgba(12,10,20,${veil.toFixed(3)})`;ctx.fillRect(0,0,W,H)}
+    if(Math.abs(veil-voile)>.015||(!veil&&voile)){voile=veil;syncTop()}
     ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
     for(let i=rk.length-1;i>=0;i--){const r=rk[i],k=Math.min(1,(t-r.s)/r.dur),e=1-Math.pow(1-k,3),x=r.x0+(r.tx-r.x0)*e,y=H+12+(r.ty-H-12)*e;
       ctx.strokeStyle=r.c;ctx.globalAlpha=.9;ctx.lineWidth=2.4*u;ctx.beginPath();ctx.moveTo(x,y+26*u*(1-k));ctx.lineTo(x,y);ctx.stroke();
@@ -775,7 +794,7 @@ function fireworks(){
     for(let i=pt.length-1;i>=0;i--){const q=pt[i];
       q.vx*=dr;q.vy=q.vy*dr+.06*u*f;q.x+=q.vx*f;q.y+=q.vy*f;q.life-=q.d*f;
       if(q.life<=0){pt.splice(i,1);continue}
-      const a=Math.pow(q.life,1.1)*(q.life<.35&&Math.random()<.45?.3:1),tx=q.x-q.vx*4,ty=q.y-q.vy*4-.8*u;
+      const a=Math.pow(q.life,1.1)*(q.life<.35&&Math.random()<.45?.3:1)*Math.min(1,Math.max(0,(q.y-6*u)/(30*u))),tx=q.x-q.vx*4,ty=q.y-q.vy*4-.8*u;
       ctx.strokeStyle=q.c;
       if(!q.g){ctx.globalAlpha=a*.22;ctx.lineWidth=7*u;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(q.x,q.y);ctx.stroke()}
       ctx.globalAlpha=a;ctx.lineWidth=(q.g?1.6:2.6)*u;ctx.beginPath();ctx.moveTo(q.g?q.x-q.vx:tx,q.g?q.y-q.vy:ty);ctx.lineTo(q.x,q.y);ctx.stroke()}
@@ -788,9 +807,9 @@ function fireworks(){
 function sheet(title,text,actions){
   $('#shT').textContent=title;$('#shP').textContent=text;const a=$('#shA');a.innerHTML='';
   actions.forEach(x=>{const b=document.createElement('button');b.className='btn btn--bloc sbtn '+(x.primary?'primary btn--blanc':'btn--contour');b.textContent=x.label;b.onclick=()=>{closeSheet();x.fn&&x.fn()};a.append(b)});
-  $('#sheet').hidden=false;const f=a.querySelector('button');if(f)f.focus();
+  $('#sheet').hidden=false;syncTop();const f=a.querySelector('button');if(f)f.focus();
 }
-function closeSheet(){$('#sheet').hidden=true}
+function closeSheet(){$('#sheet').hidden=true;syncTop()}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 let lock=null;
 async function wake(){try{if('wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){}}
