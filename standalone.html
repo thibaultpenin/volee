@@ -326,7 +326,10 @@ td.cur .mk{stroke:var(--corail-ink)}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 72px);transform:translateX(-50%);z-index:45;background:var(--craie);color:var(--ardoise);font:700 15px/20px var(--font-texte);padding:12px 20px;border-radius:var(--radius-pill);width:max-content;max-width:calc(100% - 48px);text-align:center;box-shadow:var(--ombre-carte)}
 .stamp{position:fixed;left:50%;top:42%;z-index:44;pointer-events:none;transform:translate(-50%,-50%);background:var(--ardoise-2);border-radius:var(--radius-lg);box-shadow:var(--ombre-carte);padding:22px 36px 24px;text-align:center;color:var(--c);font:800 88px/.95 var(--font-display);letter-spacing:-.03em;white-space:nowrap;animation:pop 1.15s cubic-bezier(.2,1.2,.4,1) forwards}
 .stamp small{display:block;font:600 16px/1.3 var(--font-texte);color:var(--craie);letter-spacing:0;margin-top:12px}
-.stamp.s180{--c:var(--abricot-ink);text-shadow:var(--glow-abricot);animation:pop180 2.4s ease-out forwards}
+.stamp.s180{--c:var(--abricot-ink);max-width:calc(100vw - 32px);padding:24px 32px 26px;animation:pop180 2.8s ease-out forwards}
+.stamp.s180 .pastille{margin-bottom:14px;text-shadow:none}
+.stamp.s180 .sv{display:block;text-shadow:var(--glow-abricot)}
+.stamp.s180 small{margin-top:14px;font:700 18px/1.3 var(--font-texte);white-space:normal;text-wrap:balance}
 /* 180 : feu d'artifice sur une toile posée derrière la carte */
 .fx{position:fixed;inset:0;z-index:43;width:100%;height:100%;pointer-events:none}
 .stamp.sbust{--c:var(--bust);font-size:64px}
@@ -564,7 +567,7 @@ function padX(g){
   const slots=[0,1,2].map(i=>{const d=g.darts[i];return d?`<div class="fl f${mx(d)}"><b>${dl(d)}</b><small>${dv(d)} pts</small></div>`:`<div class="fl${i===n&&!full?' nx':''}"><b>·</b><small>${i+1}${i?'e':'re'} fléchette</small></div>`}).join('');
   const tot=`<button class="fl vt${g.bust?' bust':n>=3?' ok':''}" data-act="endturn" ${n?'':'disabled'} aria-label="Valider la volée"><b>${g.bust?'Bust':s}</b><small>${n?'valider':'total'}</small></button>`;
   const nums=Array.from({length:20},(_,i)=>`<button class="tc" data-act="dart" data-v="${i+1}" ${off}>${pre?`<small>${pre}</small>`:''}${i+1}</button>`).join('');
-  return `<div class="volee" aria-label="Volée en cours">${slots}${tot}</div><div class="pave${M>1?' hot m'+M:''}" role="group" aria-label="Pavé de saisie"><button class="tc t mod m2" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod m3" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t" data-act="dart" data-v="25" ${full||M>1?'disabled':''}>25</button><button class="tc t" data-act="bull" ${full||M===3?'disabled':''}>Bull</button><button class="tc t rate" data-act="dart" data-v="0" ${off}>Raté</button>${nums}</div>`;
+  return `<div class="volee" aria-label="Volée en cours">${slots}${tot}</div><div class="pave${M>1?' hot m'+M:''}" role="group" aria-label="Pavé de saisie"><button class="tc t mod m2" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod m3" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t" data-act="dart" data-v="25" ${full||M>1?'disabled':''}>25</button><button class="tc t" data-act="bull" ${full||M>1?'disabled':''}>Bull</button><button class="tc t rate" data-act="dart" data-v="0" ${off}>Raté</button>${nums}</div>`;
 }
 function padC(g){
   const n=g.darts.length,M=g.mult,full=n>=3,off=full?'disabled':'',mk=g.darts.reduce((a,d)=>a+d.m,0);
@@ -730,8 +733,9 @@ function renderHist(){
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)}
 function stamp(txt,p,sub){
   const s=document.createElement('div');s.className='stamp '+(txt==='Bust'?'sbust':'s180');
-  s.innerHTML=`${esc(txt)}<small>${esc(p.name)}${sub?' · '+esc(sub):''}</small>`;
-  document.body.append(s);setTimeout(()=>s.remove(),txt==='180'?2500:1200);
+  s.innerHTML=txt==='180'?`<span class="pastille pastille--abricot">Score maximum</span><span class="sv">180</span><small>Félicitations, ${esc(p.name)}\u202f!</small>`
+    :`${esc(txt)}<small>${esc(p.name)}${sub?' · '+esc(sub):''}</small>`;
+  document.body.append(s);setTimeout(()=>s.remove(),txt==='180'?2900:1200);
   if(txt==='180'){fireworks();buzz([40,40,40,40,160])}
 }
 /* 180 : feu d'artifice derrière la carte (fusées, gerbes, voile sombre), rien si les animations sont réduites */
@@ -746,7 +750,7 @@ function fireworks(){
   size();addEventListener('resize',size);
   const cs=getComputedStyle(document.documentElement);
   const pal=['--abricot','--citron','--lavande','--corail','--lagon'].map(k=>cs.getPropertyValue(k).trim()||'#ffc45e');
-  const pick=()=>pal[Math.random()*pal.length|0],T=2500,rk=[],pt=[];
+  const pick=()=>pal[Math.random()*pal.length|0],T=2800,rk=[],pt=[];
   // [départ en ms, x, y en fraction de l'écran, gerbe immédiate]
   const plan=[[0,.5,.42,1],[0,.2,.2,1],[70,.82,.24,1],[160,.32,.1],[330,.7,.08],[520,.12,.5],[700,.88,.55],[880,.5,.14],[1060,.26,.32],[1220,.76,.3],[1420,.5,.66]];
   const burst=(x,y,big)=>{
