@@ -1,5 +1,5 @@
 // Généré par outils/construire.py : ne pas modifier à la main.
-const V='volee-65612941f1',POLICES='volee-polices';
+const V='volee-b266194a89',POLICES='volee-polices';
 const COEUR=['./','index.html','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(COEUR)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==POLICES).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
