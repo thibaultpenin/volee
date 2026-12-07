@@ -165,27 +165,31 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .tc:disabled{opacity:.3}
 .tc.t{font:700 15px/1 var(--font-texte)}
 .tc.mod{background:var(--ardoise-2);box-shadow:inset 0 0 0 1.5px var(--trait)}
-.tc.mod[aria-pressed=true]{background:var(--lavande);color:var(--sur-accent);box-shadow:none}
+.m2{--mc:var(--lavande)}.m3{--mc:var(--abricot)}
+.tc.mod.m2,.tc.mod.m3{color:var(--mc)}
+.tc.mod[aria-pressed=true]{background:var(--mc);color:var(--sur-accent);box-shadow:none}
 .tc.rate{color:var(--bust)}
-.tc small{font:700 14px/1 var(--font-texte);color:var(--lavande)}
-.pave.hot .tc:not(.t){box-shadow:inset 0 0 0 1.5px var(--lavande)}
+.tc small{font:700 14px/1 var(--font-texte);color:var(--mc,var(--lavande))}
+.pave.hot .tc:not(.t){box-shadow:inset 0 0 0 1.5px var(--mc)}
+.fl.f.m2 b,.fl.f.m3 b{color:var(--mc)}
 .tc:focus-visible{box-shadow:var(--focus-ring)}
 
 /* Bulle d'aide Double / Triple : première partie, première volée de chaque joueur */
 .pad>.volee{grid-row:1;grid-column:1}
-.tip{grid-row:1;grid-column:1;position:relative;z-index:2;min-height:var(--fl-h,64px);display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-radius:var(--radius-md);background:var(--lavande);color:var(--sur-accent);box-shadow:var(--ombre-carte)}
+.tip{grid-row:1;grid-column:1;position:relative;z-index:2;min-height:var(--fl-h,64px);display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-radius:var(--radius-md);background:var(--tipc);color:var(--sur-accent);box-shadow:var(--ombre-carte)}
+.tip{--tipc:var(--lavande)}.tip.m2,.tip.m3{--tipc:var(--mc)}
 .tip.in{animation:tipin .38s cubic-bezier(.2,.9,.3,1)}
 @keyframes tipin{from{opacity:0;transform:translateY(8px)}}
-.tip::after{content:'';position:absolute;top:100%;left:var(--ax);margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--lavande)}
+.tip::after{content:'';position:absolute;top:100%;left:var(--ax);margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--tipc)}
 .tip p{flex:1;min-width:0;margin:0;font:500 13px/17px var(--font-texte)}
 .tip b{font-weight:800}
 .tip button{flex:none;height:40px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--sur-accent);color:var(--craie);font:700 14px/1 var(--font-texte);white-space:nowrap}
-.tip button:focus-visible{box-shadow:0 0 0 2px var(--lavande),0 0 0 4px var(--sur-accent)}
+.tip button:focus-visible{box-shadow:0 0 0 2px var(--tipc),0 0 0 4px var(--sur-accent)}
 .pad{--ax:calc((100% - 4 * var(--space-2)) / 5 + var(--space-2) / 2)}
 .gm[data-mode=cricket] .pad{--ax:calc((100% - 2 * var(--space-2)) / 3 + var(--space-2) / 2)}
 .pad[data-tip] .volee,.pad[data-tip] .hint{visibility:hidden}
 .pad[data-tip=a] .tc.mod{animation:tipring 1.6s ease-in-out infinite}
-@keyframes tipring{0%,100%{box-shadow:inset 0 0 0 1.5px var(--trait),0 0 0 0 rgba(165,162,255,.6)}50%{box-shadow:inset 0 0 0 1.5px var(--lavande),0 0 0 6px rgba(165,162,255,0)}}
+@keyframes tipring{0%,100%{box-shadow:inset 0 0 0 1.5px var(--trait),0 0 0 0 var(--mc)}50%{box-shadow:inset 0 0 0 1.5px var(--mc),0 0 0 6px transparent}}
 
 /* Cricket (pas de maquette : dérivé de Partie, accent corail) */
 .hero.cr{flex:none;container-type:normal;padding:var(--space-4) 0 var(--space-3)}
@@ -213,6 +217,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .num:active{transform:scale(.95);background:var(--trait)}
 .num:disabled{opacity:.35}
 .num:focus-visible{box-shadow:var(--focus-ring)}
+/* Cricket : multiplicateur armé, les numéros prennent sa couleur */
+.board.hot .num:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--mc)}
 tr.dead .num{text-decoration:line-through;opacity:.4}
 .mk{width:30px;height:30px;display:block;margin:auto;fill:none;stroke:var(--craie-muted);stroke-width:3;stroke-linecap:round}
 td.cur .mk{stroke:var(--corail)}
@@ -286,7 +292,7 @@ td.cur .mk{stroke:var(--corail)}
 .hr.now{box-shadow:inset 0 0 0 2px var(--accent)}
 .hds{display:flex;gap:4px;flex-wrap:wrap}
 .hd{background:var(--ardoise-3);border-radius:var(--radius-sm);padding:4px 8px;font:600 19px/1 var(--font-score);color:var(--craie);white-space:nowrap}
-.hd.x{color:var(--lavande)}
+.hd.m2,.hd.m3{color:var(--mc)}
 .hd.miss{color:var(--craie-muted);font:600 14px/1.35 var(--font-texte)}
 .hm small{display:block;color:var(--craie-muted);font:500 13px/18px var(--font-texte);margin-top:6px}
 .hv{font:600 30px/1 var(--font-score);color:var(--accent);white-space:nowrap;text-align:right}
@@ -338,7 +344,7 @@ td.cur .mk{stroke:var(--corail)}
 }
 @media (prefers-reduced-motion:reduce){
 .hero.enter .hin,.stamp,.sheet,.hist,.tip.in{animation-duration:.01s}
-.pad[data-tip=a] .tc.mod{animation:none;box-shadow:inset 0 0 0 1.5px var(--lavande)}
+.pad[data-tip=a] .tc.mod{animation:none;box-shadow:inset 0 0 0 1.5px var(--mc)}
 .btn,.tc,.sp,.mode,.vt,.num{transition:none}
 }
 </style>
@@ -501,6 +507,7 @@ function heroX(g,p){
 function stripX(g){
   return `<div class="strip${g.players.length>2?' many':''}" id="strip">${g.players.map((q,i)=>{const st=stats(q,g);return `<button class="sp${i===g.cur?' on':''}" data-act="hist" data-v="${q.id}" aria-label="Historique de ${esc(q.name)}"><span class="spt">${av(q,i)}<b>${esc(q.name)}</b></span><span class="spb"><span class="spv">${q.score}</span><small>moy. ${st.n?fr(st.avg):'–'}</small></span></button>`}).join('')}</div>`;
 }
+const mx=d=>d.m>1&&d.n!==25&&d.n!==0?' m'+d.m:'';
 const dl=d=>d.n===0?'Raté':d.n===25?(d.m===2?'Bull':'25'):(d.m===3?'T':d.m===2?'D':'')+d.n;
 const mark=m=>!m?'':`<svg class="mk" viewBox="0 0 32 32" role="img" aria-label="${Math.min(m,3)} sur 3"><path d="M9 23L23 9"/>${m>1?'<path d="M9 9l14 14"/>':''}${m>2?'<circle cx="16" cy="16" r="13"/>':''}</svg>`;
 function heroC(g,p){
@@ -509,19 +516,19 @@ function heroC(g,p){
 }
 function board(g){
   const full=g.darts.length>=3;
-  return `<div class="board"><table><thead><tr><th></th>${g.players.map((q,i)=>`<th class="${i===g.cur?'cur':''}"><button class="thb" data-act="hist" data-v="${q.id}" aria-label="Historique de ${esc(q.name)}"><span>${esc(q.name)}</span><b>${q.score}</b></button></th>`).join('')}</tr></thead><tbody>${CR.map(n=>`<tr class="${g.players.every(q=>q.marks[n]>=3)?'dead':''}"><th><button class="num${n===25?' t':''}" data-act="hit" data-v="${n}" ${full||(n===25&&g.mult===3)?'disabled':''}>${n===25?'Bull':n}</button></th>${g.players.map((q,i)=>`<td class="${i===g.cur?'cur':''}">${mark(q.marks[n])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="board${g.mult>1?' hot m'+g.mult:''}"><table><thead><tr><th></th>${g.players.map((q,i)=>`<th class="${i===g.cur?'cur':''}"><button class="thb" data-act="hist" data-v="${q.id}" aria-label="Historique de ${esc(q.name)}"><span>${esc(q.name)}</span><b>${q.score}</b></button></th>`).join('')}</tr></thead><tbody>${CR.map(n=>`<tr class="${g.players.every(q=>q.marks[n]>=3)?'dead':''}"><th><button class="num${n===25?' t':''}" data-act="hit" data-v="${n}" ${full||(n===25&&g.mult===3)?'disabled':''}>${n===25?'Bull':n}</button></th>${g.players.map((q,i)=>`<td class="${i===g.cur?'cur':''}">${mark(q.marks[n])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function padX(g){
   const n=g.darts.length,s=tsum(g),full=n>=3||g.bust,M=g.mult,pre=M===3?'T':M===2?'D':'',off=full?'disabled':'';
-  const slots=[0,1,2].map(i=>{const d=g.darts[i];return d?`<div class="fl f"><b>${dl(d)}</b><small>${dv(d)} pts</small></div>`:`<div class="fl${i===n&&!full?' nx':''}"><b>·</b><small>${i+1}${i?'e':'re'} fléchette</small></div>`}).join('');
+  const slots=[0,1,2].map(i=>{const d=g.darts[i];return d?`<div class="fl f${mx(d)}"><b>${dl(d)}</b><small>${dv(d)} pts</small></div>`:`<div class="fl${i===n&&!full?' nx':''}"><b>·</b><small>${i+1}${i?'e':'re'} fléchette</small></div>`}).join('');
   const tot=`<button class="fl vt${g.bust?' bust':n>=3?' ok':''}" data-act="endturn" ${n?'':'disabled'} aria-label="Valider la volée"><b>${g.bust?'Bust':s}</b><small>${n?'valider':'total'}</small></button>`;
   const nums=Array.from({length:20},(_,i)=>`<button class="tc" data-act="dart" data-v="${i+1}" ${off}>${pre?`<small>${pre}</small>`:''}${i+1}</button>`).join('');
-  return `<div class="volee" aria-label="Volée en cours">${slots}${tot}</div><div class="pave${M>1?' hot':''}" role="group" aria-label="Pavé de saisie"><button class="tc t mod" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t" data-act="dart" data-v="25" ${full||M>1?'disabled':''}>25</button><button class="tc t" data-act="bull" ${full||M===3?'disabled':''}>Bull</button><button class="tc t rate" data-act="dart" data-v="0" ${off}>Raté</button>${nums}</div>`;
+  return `<div class="volee" aria-label="Volée en cours">${slots}${tot}</div><div class="pave${M>1?' hot m'+M:''}" role="group" aria-label="Pavé de saisie"><button class="tc t mod m2" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod m3" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t" data-act="dart" data-v="25" ${full||M>1?'disabled':''}>25</button><button class="tc t" data-act="bull" ${full||M===3?'disabled':''}>Bull</button><button class="tc t rate" data-act="dart" data-v="0" ${off}>Raté</button>${nums}</div>`;
 }
 function padC(g){
   const n=g.darts.length,M=g.mult,full=n>=3,off=full?'disabled':'',mk=g.darts.reduce((a,d)=>a+d.m,0);
-  const slots=[0,1,2].map(i=>{const d=g.darts[i];return d?`<div class="fl f"><b>${dl(d)}</b><small>${d.pts?'+'+d.pts+' pts':d.m?plural(d.m,'touche'):'raté'}</small></div>`:`<div class="fl${i===n?' nx':''}"><b>·</b><small>${i+1}${i?'e':'re'} fléchette</small></div>`}).join('');
-  return `<div class="volee" aria-label="Volée en cours">${slots}<button class="fl vt${full?' ok':''}" data-act="endturn" id="endT" aria-label="Valider la volée (${plural(mk,'touche')})"><b>${mk}</b><small>valider</small></button></div><div class="pave c3" role="group" aria-label="Multiplicateur"><button class="tc t mod" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t rate" data-act="miss" ${off}>Raté</button></div><p class="hint legende">Choisis Double ou Triple, puis touche le numéro dans le tableau. Le Bull n'a pas de triple.</p>`;
+  const slots=[0,1,2].map(i=>{const d=g.darts[i];return d?`<div class="fl f${mx(d)}"><b>${dl(d)}</b><small>${d.pts?'+'+d.pts+' pts':d.m?plural(d.m,'touche'):'raté'}</small></div>`:`<div class="fl${i===n?' nx':''}"><b>·</b><small>${i+1}${i?'e':'re'} fléchette</small></div>`}).join('');
+  return `<div class="volee" aria-label="Volée en cours">${slots}<button class="fl vt${full?' ok':''}" data-act="endturn" id="endT" aria-label="Valider la volée (${plural(mk,'touche')})"><b>${mk}</b><small>valider</small></button></div><div class="pave c3" role="group" aria-label="Multiplicateur"><button class="tc t mod m2" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod m3" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t rate" data-act="miss" ${off}>Raté</button></div><p class="hint legende">Choisis Double ou Triple, puis touche le numéro dans le tableau. Le Bull n'a pas de triple.</p>`;
 }
 /* Tutoriel Double / Triple : première partie sur cet appareil, première volée de chaque joueur */
 const TUTO='volee:tuto';
@@ -532,7 +539,7 @@ function tip(g,p,anim){
   const c=g.mode==='cricket',M=g.mult,nom=M===3?'Triple':'Double';
   const t=M>1?`<b>${nom} activé.</b> ${c?`Touche le numéro dans le tableau, il compte pour ${M} touches.`:`Touche le chiffre visé\u00a0: ${M===3?'T':'D'}20\u00a0= ${20*M}\u00a0points.`}`
     :`<b>Double ou triple\u202f?</b> Touche d'abord Double ou Triple, puis ${c?'le numéro dans le\u00a0tableau':'le chiffre\u00a0visé'}.`;
-  return `<div class="tip${anim?' in':''}" id="tip" role="note"><p>${t}</p><button data-act="tipok">Compris</button></div>`;
+  return `<div class="tip${anim?' in':''}${M>1?' m'+M:''}" id="tip" role="note"><p>${t}</p><button data-act="tipok">Compris</button></div>`;
 }
 function renderGame(anim){
   const g=S.game,p=g.players[g.cur];
@@ -653,7 +660,7 @@ let histId=null;
 function openHist(id){const g=S.game;if(!g)return;histId=id||(g.over?g.winners[0]:g.players[g.cur].id);renderHist();const h=$('#hist');if(h.hidden){h.hidden=false;const b=h.querySelector('[data-act=hclose]');if(b)b.focus({preventScroll:true})}}
 function closeHist(){$('#hist').hidden=true;histId=null}
 $('#hist').addEventListener('click',e=>{if(e.target.id==='hist')closeHist()});
-const chip=d=>`<span class="hd${d.n===0?' miss':d.m>1?' x':''}">${dl(d)}</span>`;
+const chip=d=>`<span class="hd${d.n===0?' miss':mx(d)}">${dl(d)}</span>`;
 function renderHist(){
   const g=S.game,p=g.players.find(q=>q.id===histId)||g.players[0],st=stats(p,g),x=g.mode==='x01',c=g.mode==='cricket';
   $('#hTabs').innerHTML=g.players.map(q=>`<button class="ht" data-act="hist" data-v="${q.id}" aria-pressed="${q.id===p.id}">${esc(q.name)}</button>`).join('');
