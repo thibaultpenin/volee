@@ -1,0 +1,25 @@
+Volée : installer l'appli sur iPhone
+====================================
+
+1. Mets ce dossier en ligne sur un hébergeur de sites statiques gratuit
+   (Netlify Drop, GitHub Pages...). L'adresse doit commencer par https.
+   Envoie le dossier entier : index.html, sw.js, manifest.webmanifest
+   et les trois icônes. Ce fichier-ci n'est pas utile en ligne.
+
+2. Sur l'iPhone, ouvre cette adresse dans Safari.
+
+3. Touche Partager (le carré avec une flèche ; sur les iOS récents, il
+   peut être dans le menu « ••• »), puis « Sur l'écran d'accueil ».
+   Si l'option « Ouvrir en tant qu'app web » apparaît, laisse-la
+   activée. Touche « Ajouter ».
+
+L'icône Volée arrive sur l'écran d'accueil. L'appli s'ouvre en plein
+écran, sans la barre de Safari, et marche sans réseau après la première
+ouverture. Les parties et les réglages restent sur le téléphone.
+
+Mise à jour : remets le dossier en ligne à la même adresse. L'appli
+installée récupère la nouvelle version toute seule ; elle s'affiche au
+lancement suivant (avec du réseau).
+
+Pour reconstruire ce dossier après une modification de index.html :
+  python3 outils/construire.py

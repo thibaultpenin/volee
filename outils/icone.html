@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&display=block">
+<style>
+html,body{margin:0}
+.ic{width:1024px;height:1024px;background:#1a1a19;position:relative;overflow:hidden}
+.ring{position:absolute;inset:96px;border-radius:50%;filter:blur(26px);
+ background:radial-gradient(closest-side,rgba(26,26,25,0) 0 50%,#3fc9d1 58%,#bdf3f5 63%,#a5a2ff 70%,#f4928a 79%,#4f8f2a 89%,rgba(26,26,25,0) 100%)}
+.v{position:absolute;inset:0;display:grid;place-items:center;font:800 500px/1 "Unbounded";letter-spacing:-.04em;color:#d4f26a;text-shadow:0 0 70px rgba(212,242,106,.45);padding-top:30px}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body><div class="ic"><div class="ring"></div><div class="v">V</div><div class="grain"></div></div></body></html>
