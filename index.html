@@ -222,7 +222,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .board thead th span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;margin:0 auto}
 .thb{border:0;background:none;width:100%;padding:0;font:inherit;color:inherit;border-radius:var(--radius-sm)}
 .board thead b{display:block;margin-top:2px;font:600 26px/1 var(--font-score);color:var(--craie)}
-.board tbody th{position:sticky;left:0;z-index:1;background:var(--ardoise-2);width:76px;padding:3px 4px 3px 8px}
+.board tbody th{position:sticky;left:0;z-index:1;background:var(--ardoise-2);width:88px;padding:3px 4px 3px 8px}
 .board td{border-left:1px solid var(--trait)}
 .board .cur{background:var(--ardoise-3)}
 .gm[data-mode=cricket] .aura{display:none}
@@ -230,6 +230,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .board thead .cur b{color:var(--corail-ink)}
 .num{width:100%;height:100%;min-height:38px;border:0;border-radius:var(--radius-sm);background:var(--ardoise-3);color:var(--craie);font:600 24px/1 var(--font-score);transition:transform .08s}
 .num.t{font:700 15px/1 var(--font-texte)}
+.bulls{display:flex;gap:4px;height:100%}
+.bulls .num{flex:1 1 0;min-width:0;padding:0}
 .num:active{transform:scale(.95);background:var(--trait)}
 .num:disabled{opacity:.35}
 .num:focus-visible{box-shadow:var(--focus-ring)}
@@ -577,7 +579,7 @@ function heroC(g,p){
 }
 function board(g){
   const full=g.darts.length>=3;
-  return `<div class="board${g.mult>1?' hot m'+g.mult:''}"><table><thead><tr><th></th>${g.players.map((q,i)=>`<th class="${i===g.cur?'cur':''}"><button class="thb" data-act="hist" data-v="${q.id}" aria-label="Historique de ${esc(q.name)}"><span>${esc(q.name)}</span><b>${q.score}</b></button></th>`).join('')}</tr></thead><tbody>${CR.map(n=>`<tr class="${g.players.every(q=>q.marks[n]>=3)?'dead':''}"><th><button class="num${n===25?' t':''}" data-act="hit" data-v="${n}" ${full||(n===25&&g.mult===3)?'disabled':''}>${n===25?'Bull':n}</button></th>${g.players.map((q,i)=>`<td class="${i===g.cur?'cur':''}">${mark(q.marks[n])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="board${g.mult>1?' hot m'+g.mult:''}"><table><thead><tr><th></th>${g.players.map((q,i)=>`<th class="${i===g.cur?'cur':''}"><button class="thb" data-act="hist" data-v="${q.id}" aria-label="Historique de ${esc(q.name)}"><span>${esc(q.name)}</span><b>${q.score}</b></button></th>`).join('')}</tr></thead><tbody>${CR.map(n=>`<tr class="${g.players.every(q=>q.marks[n]>=3)?'dead':''}"><th>${n===25?`<div class="bulls"><button class="num t" data-act="hit" data-v="25" ${full||g.mult>1?'disabled':''} aria-label="25, une touche">25</button><button class="num t" data-act="cbull" ${full||g.mult>1?'disabled':''} aria-label="Bull, deux touches">Bull</button></div>`:`<button class="num" data-act="hit" data-v="${n}" ${full?'disabled':''}>${n}</button>`}</th>${g.players.map((q,i)=>`<td class="${i===g.cur?'cur':''}">${mark(q.marks[n])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function padX(g){
   const n=g.darts.length,s=tsum(g),full=n>=3||g.bust,M=g.mult,pre=M===3?'T':M===2?'D':'',off=full?'disabled':'';
@@ -589,7 +591,7 @@ function padX(g){
 function padC(g){
   const n=g.darts.length,M=g.mult,full=n>=3,off=full?'disabled':'',mk=g.darts.reduce((a,d)=>a+d.m,0);
   const slots=[0,1,2].map(i=>{const d=g.darts[i];return d?`<div class="fl f${mx(d)}"><b>${dl(d)}</b><small>${d.pts?'+'+d.pts+' pts':d.m?plural(d.m,'touche'):'raté'}</small></div>`:`<div class="fl${i===n?' nx':''}"><b>·</b><small>${i+1}${i?'e':'re'} fléchette</small></div>`}).join('');
-  return `<div class="volee" aria-label="Volée en cours">${slots}<button class="fl vt${full?' ok':''}" data-act="endturn" id="endT" aria-label="Valider la volée (${plural(mk,'touche')})"><b>${mk}</b><small>valider</small></button></div><div class="pave c3" role="group" aria-label="Multiplicateur"><button class="tc t mod m2" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod m3" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t rate" data-act="miss" ${off}>Raté</button></div><p class="hint legende">Choisis Double ou Triple, puis touche le numéro dans le tableau. Le Bull n'a pas de triple.</p>`;
+  return `<div class="volee" aria-label="Volée en cours">${slots}<button class="fl vt${full?' ok':''}" data-act="endturn" id="endT" aria-label="Valider la volée (${plural(mk,'touche')})"><b>${mk}</b><small>valider</small></button></div><div class="pave c3" role="group" aria-label="Multiplicateur"><button class="tc t mod m2" data-act="mult" data-v="${M===2?1:2}" aria-pressed="${M===2}" ${off}>Double</button><button class="tc t mod m3" data-act="mult" data-v="${M===3?1:3}" aria-pressed="${M===3}" ${off}>Triple</button><button class="tc t rate" data-act="miss" ${off}>Raté</button></div><p class="hint legende">Choisis Double ou Triple, puis touche le numéro dans le tableau. Au centre : 25 vaut une touche, Bull deux.</p>`;
 }
 /* Tutoriel Double / Triple : première partie sur cet appareil, première volée de chaque joueur */
 const TUTO='volee:tuto';
@@ -649,9 +651,9 @@ function next(){
 }
 
 /* Partie : cricket */
-function hit(n){
+function hit(n,m0){
   const g=S.game;if(g.darts.length>=3)return;
-  let m=n===0?0:Math.min(g.mult,n===25?2:3);
+  let m=n===0?0:m0||Math.min(g.mult,n===25?2:3);
   push();const p=g.players[g.cur];let pts=0;
   for(let i=0;i<m;i++){if(p.marks[n]<3)p.marks[n]++;else if(g.players.some(o=>o!==p&&o.marks[n]<3))pts+=n}
   p.score+=pts;g.darts.push({n,m,pts});g.mult=1;buzz(12);
@@ -829,6 +831,7 @@ const ACT={
   bull:()=>dart(25,2),
   back:()=>{if(S.game.darts.length)undo(true)},
   hit:v=>hit(+v),
+  cbull:()=>hit(25,2),
   miss:()=>hit(0),
   mult:v=>{S.game.mult=+v;save();renderGame()},
   endturn:()=>validate(),
